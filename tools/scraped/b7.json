@@ -1,0 +1,21 @@
+[
+{"slug":"snack-jradi","name":"Snack Jradi","cuisine":"Sandwiches · Burgers · Breakfast","tags":["breakfast","lunch","dinner"],"area":"Nejmeh Square, Saida Center Bldg (rear entrance)","phone":"71 223 826","lat":null,"lng":null,"hours":"10 AM – 10 PM, closed Friday","currency":"LBP","emoji":"🌭","color":"#E07A1F","source":"alsariie.com/qrmenu/snack-jradi (prices updated Oct 25, 2026)",
+"sections":[
+["Breakfast",[["Omelette Sandwich","",350000,"mayo-mustard, tomato, lettuce"],["Halloumi Sandwich","",350000,"cucumber, tomato, mint"],["Turkey & Cheese","",400000,"smoked turkey, mozzarella"],["Kawarma & Egg","",400000,"pickles, tomato, mint"]]],
+["Sandwiches",[["Hot Dog","",400000,"ketchup, mustard, cheddar, chips"],["Tawook","",400000,"garlic, pickles"],["Chinese","",450000,"mayo, corn, tomato"],["Crunchy","",500000,"cocktail sauce, cheddar, corn"],["Twister","",500000,"twister sauce, cheddar, tomato"],["Chicken Sub","",500000,"mayo, corn, pickles, lettuce"],["Fajita","",550000,"fajita sauce, mayo"]]],
+["Chicken burgers",[["BBQ Burger","",500000],["Buffalo Burger","",500000],["Classic Chicken Burger","",500000]]],
+["Beef burgers",[["Lebanese Burger","",550000],["Cheese Burger","",550000],["Classic Beef Burger","",550000],["American Burger","",550000]]],
+["Meals",[["Kids Meal","",450000,"2 crispy pieces, fries, dip"],["Crispy Meal","",800000,"4 crispy pieces, fries, coleslaw"]]],
+["Sides & dips",[["French Fries","",300000],["Loaded Fries","",400000],["BBQ Dip","",100000],["Cheddar Dip","",100000],["Buffalo Dip","",100000],["Cocktail Dip","",100000]]],
+["Drinks",[["Small Water","",30000],["Juice 180 ml","",50000],["Sparkling Water","",100000],["Pepsi","",100000],["Pepsi Diet","",100000],["7UP","",100000],["7UP Diet","",100000],["Mirinda","",100000]]]
+]},
+{"slug":"cup-coffee-shop","name":"Cup Coffee Shop","cuisine":"Coffee shop · Sandwiches · Pasta","tags":["breakfast","lunch","coffee"],"area":"Near LIU Saida campus","phone":"81 662 409","lat":null,"lng":null,"hours":"9 AM – 5 PM daily","currency":"USD","emoji":"☕","color":"#5C4033","source":"alsariie.com/qrmenu/cup (prices updated Dec 14, 2026)",
+"sections":[
+["Breakfast",[["Halloumi Sandwich","",3],["Halloumi Pesto Sandwich","",4],["Turkey Sandwich","",4.5],["Tuna Sandwich","",4.5],["Turkey & Cheese Sandwich","",5]]],
+["Appetizers",[["French Fries","",4.5],["Wedges","",4.5],["Mozzarella Sticks","",5],["Curly Fries","",5.5],["Loaded Fries","",7]]],
+["Burgers",[["Lebanese Burger","",4.5],["Classic Burger","",4.5],["Chicken Burger","",4.5],["Crunchy Zinger","",5.5],["Swiss Mushroom","",6]]],
+["Sandwiches",[["Tawook","",4.5],["Crispy","",4.5],["Chicken Fajitas","",5.5],["Chicken Sub","",5.5],["Philly Steak","",6.5],["Shrimp Fajitas","",6.5],["Unique Shrimp","",6.5]]],
+["Pasta",[["Mac & Cheese","",5.5],["Chicken Alfredo","",6.5],["Chicken Curry","",6.5],["Chicken Pesto","",6.5],["Crispy Mac & Cheese","",7.5]]],
+["Salads",[["Caesar","",4.5],["Chicken Caesar","",6.5],["Chicken Taco Salad","",6.5],["Pasta Salad","",6.5],["Exotic Crab","",6.5],["Halloumi Salad","",6.5]]]
+]}
+]

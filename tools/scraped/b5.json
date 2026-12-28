@@ -1,0 +1,20 @@
+[
+{"slug":"yamanis-pizza-pasta","name":"Yamani's Pizza & Pasta","cuisine":"Pizza · Pasta · Baked potato","tags":["lunch","dinner"],"area":"Hlaliyeh main street","phone":"78 975 999","lat":null,"lng":null,"hours":"From 12 PM","currency":"USD","emoji":"🍕","color":"#BC4749","source":"alsariie.com/restaurant/yamanis-pizza-pasta",
+"sections":[
+["Pizza",[["Margherita","",4,"tomato sauce, mozzarella"],["Vegetarian","",5],["Creamy Vegetarian","",6],["Pepperoni","",7],["Pepperoni Supreme","",8],["Five Cheese","",8],["Chicken BBQ","",8],["Chicken Pollo","",8,"alfredo sauce"],["Chicken Pesto","",8],["Chicken Mexicana","",8],["Chicken Sweet & Sour","",8],["Chicken Curry","",8],["Chicken Dynamite","",8],["Chicken Honey Mustard","",8],["Chicken Mushroom","",8],["Chicken Ranch","",8],["Creamy Chicken","",8],["Nachos Pizza","",8],["Chicken Turkey","",9],["Shrimps Sweet & Sour","",10],["Shrimps Dynamite","",10],["Basterma","",10],["Philly Steak","",10,"rib eye steak, mushroom sauce"],["Creamy Steak","",10],["Shrimps & Crab","",12],["Yamani's XL (4 flavors)","",18]]],
+["Pasta",[["Yamani & Cheese","",8],["Rosé Pasta (shrimp or chicken)","",9],["Chicken Fajita Pasta","",9],["Fettuccine Chicken Alfredo","",9],["Chicken Curry Pasta","",9],["Chicken Pesto Pasta","",9]]],
+["Baked potato",[["Creamy Vegetarian Potato","",6],["Chicken BBQ Potato","",7],["Chicken Pollo Potato","",7],["Chicken Mexicana Potato","",7],["Chicken Sweet & Sour Potato","",7],["Chicken Dynamite Potato","",7],["Chicken Honey Mustard Potato","",7],["Creamy Chicken Potato","",7],["Chicken Ranch Potato","",7],["Chicken Mushroom Potato","",7],["Philly Steak Potato","",8],["Yamani's Special Potato","",8],["Creamy Steak Potato","",8]]],
+["Appetizers",[["French Fries","",3.5],["Potato Wedges","",3.5],["Garlic Bread","",5],["Mozzarella Sticks (6)","",5],["Mozzarella Balls (6)","",5],["Dynamite Shrimps (12)","",6],["Nachos","",6],["Curly Fries","",6],["Yamani's Combo","",15]]],
+["Salads",[["Chicken Caesar","",6.5],["Chicken Pasta Salad","",6.5],["Crab Salad","",6.5],["Shrimps Caesar","",8],["Shrimps & Crab Salad","",10]]],
+["Desserts",[["Sweet Bread Nutella","",6.5],["Sweet Bread Lotus","",6.5],["Sweet Bread Oreo","",6.5]]],
+["Drinks",[["Mr Juicy","",0.4],["Water","",0.5],["Soft Drink","",1]]]
+]},
+{"slug":"happy-crepe","name":"Happy Crepe","cuisine":"Crêpes · Waffles · Juices","tags":["desserts"],"area":"Hlaliyeh main road","phone":"76 973 253","lat":null,"lng":null,"hours":"Until 1 AM","currency":"USD","emoji":"🥞","color":"#F4A261","source":"alsariie.com/restaurant/happy-crepe",
+"sections":[
+["Crêpes",[["Lebanese Chocolate Crêpe","كريب شوكولا لبناني",3.3],["Nutella Crêpe","كريب نوتيلا",4.4],["Oreo / Flake / Crunchy / Brownie Crêpe","كريب اوريو / فليك / كرنشي / بروني",5.5],["Mars / KitKat Crêpe","كريب مارس / كيت كات",6.1],["Lotus / Twix Crêpe","كريب لوتس / تويكس",6.6],["Fruit / Kinder Crêpe","كريب فواكه / كندر",6.6],["Sushi Crêpe","سوشي كريب",6.7],["Dubai Crêpe","كريب دبي",10],["Pizza Crêpe","بيتزا كريب",6.6]]],
+["Waffles & sweets",[["Crunch Cup","",2.2],["Banana Roll / Brownie Roll / Brownie Waffle","",5.5],["Mini Pancakes (12) / Nutella Waffle / Crêpe Sushi (8)","",6.6],["Lotus Waffle","لوتس وافل",7.7],["Fettuccine Crêpe","فوتتشيني",8.8],["Mini Pancakes (24) / Crêpe Sushi (20)","",13.3]]],
+["Milkshakes & cocktails",[["Oreo Milkshake","",3.8],["Lotus Milkshake","",3.8],["Fruit Cocktail","كوكتيل شقف",3.8],["Avocado","افوكا",4.4],["Avocado Nutella","افوكا نوتيلا",5],["Ashta Plate","صحن قشطة",8.8]]],
+["Fresh juices",[["Orange / Strawberry / Lemonade / Cocktail","",2],["Carrot","جزر",2.22],["Mango","مانجو",3],["Carrot 1 L","",5],["Orange / Strawberry / Lemonade / Cocktail 1 L","",5],["Mango 1 L","",5.5]]],
+["Ice cream",[["Arabic Ice Cream","بوظة عربية",5],["Italian Ice Cream","بوظة إيطالية",6]]]
+]}
+]

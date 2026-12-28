@@ -1,0 +1,4628 @@
+[
+ {
+  "slug": "burgero",
+  "name": "Burgero",
+  "cuisine": "Burgers",
+  "tags": [
+   "lunch",
+   "dinner",
+   "desserts"
+  ],
+  "lat": 33.5675778,
+  "lng": 35.382146,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🍔",
+  "color": "#C8102E",
+  "sections": [
+   {
+    "name": "Beef",
+    "items": [
+     {
+      "name": "Classic Burger",
+      "desc": "Cheddar cheese, tomato, onions, lolo verde, dill pickles.",
+      "price": 7,
+      "variants": [],
+      "img": "img/burgero/8.webp"
+     },
+     {
+      "name": "The Lebanese",
+      "desc": "Coleslaw salad, pickles, fries and ketchup.",
+      "price": 7,
+      "variants": [],
+      "img": "img/burgero/12.webp"
+     },
+     {
+      "name": "The Burgero",
+      "desc": "Cheddar cheese, flamed fresh zucchini, yellow paprika, our special honey mustard, and a layer of shredded smoked beef topped with mayo.",
+      "price": 9,
+      "variants": [],
+      "img": "img/burgero/1.webp"
+     },
+     {
+      "name": "Mushroom Vibes",
+      "desc": "Emmental cheese, buttered fresh mushrooms, topped with our signature mushroom and mayo.",
+      "price": 9.5,
+      "variants": [],
+      "img": "img/burgero/2.webp"
+     },
+     {
+      "name": "Pepper Maize",
+      "desc": "Emmental cheese, buttered fresh baby broccoli, topped with our signature pepper maize sauce and mayo.",
+      "price": 9,
+      "variants": [],
+      "img": "img/burgero/6.webp"
+     },
+     {
+      "name": "Truffle Burger",
+      "desc": "Emmental cheese, buttered fresh mushrooms, topped with a premium Italian grinding black truffle sauce.",
+      "price": 10.5,
+      "variants": [],
+      "img": "img/burgero/10.webp"
+     },
+     {
+      "name": "The Mozz",
+      "desc": "Premium mozzarella patty, lolo verde, tomato, special honey mustard and BBQ mayo.",
+      "price": 9,
+      "variants": [],
+      "img": "img/burgero/3.webp"
+     },
+     {
+      "name": "Honey Bun",
+      "desc": "Premium cheddar patty, fresh mushroom, rocca and our special honey mustard sauce.",
+      "price": 9,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Egglini Burger",
+      "desc": "Emmental cheese, egg, buttered fresh mushroom and onion, grilled smoked beef topped with our signature pepper maize sauce and mayo.",
+      "price": 9.25,
+      "variants": [],
+      "img": "img/burgero/11.webp"
+     },
+     {
+      "name": "Tex Mex",
+      "desc": "Cheddar cheese, flavored nachos, fresh Mexican guacamole, jalapeños, lolo verde and mayo.",
+      "price": 8.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "The Smash Burger",
+      "desc": "2× premium Picanha beef patties (100g each), 2× cheddar cheese, crispy onions and smash sauce.",
+      "price": 9,
+      "variants": [
+       [
+        "Premium Beef",
+        9
+       ],
+       [
+        "Wagyu Beef",
+        13
+       ],
+       [
+        "Double Wagyu Beef",
+        17
+       ]
+      ],
+      "img": "img/burgero/13.webp"
+     },
+     {
+      "name": "Giant Burger 260g",
+      "desc": "Double beef patty, cheddar cheese, tomato, onions, lolo verde, dill pickles, mayo and our signature sauce.",
+      "price": 10.5,
+      "variants": [],
+      "img": "img/burgero/5.webp"
+     },
+     {
+      "name": "Two Hundred 60",
+      "desc": "2× 150g premium beef patties, 2× cheddar cheese, fresh mushrooms, rocca, onions and special BBQ mayo.",
+      "price": 10,
+      "variants": [
+       [
+        "Premium Beef",
+        10
+       ],
+       [
+        "Wagyu Beef",
+        14
+       ],
+       [
+        "Double Wagyu Beef",
+        18
+       ]
+      ],
+      "img": "img/burgero/9.webp"
+     },
+     {
+      "name": "Goth Grill",
+      "desc": "Flame-grilled 150g beef patty, smoked provolone, charred grilled onions, rocca, jalapeños and our black garlic mayo, on a toasted bun.",
+      "price": 9.5,
+      "variants": [],
+      "img": "img/burgero/100.webp"
+     },
+     {
+      "name": "Never Again",
+      "desc": "Premium MB5 200g Wagyu patty, provolone cheese, red sauce and buttered onions mixed with honey.",
+      "price": 12,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Chicken · Grilled",
+    "items": [
+     {
+      "name": "Classic Grilled Chicken",
+      "desc": "Cheddar cheese, tomato, lolo verde, dill pickles and garlic mayo.",
+      "price": 7,
+      "variants": [],
+      "img": "img/burgero/21.webp"
+     },
+     {
+      "name": "The Lebanese Grilled",
+      "desc": "Coleslaw salad, pickles, fries and ketchup.",
+      "price": 7,
+      "variants": [],
+      "img": "img/burgero/26.webp"
+     },
+     {
+      "name": "The Burgero Chicken",
+      "desc": "Cheddar cheese, flamed fresh zucchini, yellow paprika, our special honey mustard, and a layer of shredded smoked beef topped with mayo.",
+      "price": 8.5,
+      "variants": [],
+      "img": "img/burgero/14.webp"
+     },
+     {
+      "name": "Chicken Mushroom",
+      "desc": "Emmental cheese, buttered fresh mushrooms, topped with our signature mushroom sauce and mayo.",
+      "price": 9.5,
+      "variants": [],
+      "img": "img/burgero/15.webp"
+     },
+     {
+      "name": "Chicken Pepper Maize",
+      "desc": "Emmental cheese, buttered fresh baby broccoli, topped with our signature pepper maize sauce and mayo.",
+      "price": 9,
+      "variants": [],
+      "img": "img/burgero/20.webp"
+     },
+     {
+      "name": "Chicken Truffle",
+      "desc": "Emmental cheese, buttered fresh mushrooms, topped with a premium Italian grinding black truffle sauce.",
+      "price": 10.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "The Mozz Grilled Chicken",
+      "desc": "Premium mozzarella patty, lolo verde, tomato, special honey mustard and BBQ mayo.",
+      "price": 9,
+      "variants": [],
+      "img": "img/burgero/16.webp"
+     },
+     {
+      "name": "Grilled Honey Bun",
+      "desc": "Premium mozzarella patty, fresh mushroom, rocca and our special honey mustard sauce.",
+      "price": 9,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Grilled Buffalo Bomb",
+      "desc": "2× fried Mexican cheesy jalapeños, lolo verde, tomato, Louisiana buffalo sauce and garlic mayo.",
+      "price": 9,
+      "variants": [],
+      "img": "img/burgero/23.webp"
+     },
+     {
+      "name": "Tex Mex",
+      "desc": "Cheddar cheese, flavored nachos, fresh Mexican guacamole, jalapeños, lolo verde and mayo.",
+      "price": 8,
+      "variants": [],
+      "img": "img/burgero/7.webp"
+     }
+    ]
+   },
+   {
+    "name": "Chicken · Fried",
+    "items": [
+     {
+      "name": "Classic Fried Chicken",
+      "desc": "Cheddar cheese, tomato, lolo verde, dill pickles and garlic mayo.",
+      "price": 7,
+      "variants": [],
+      "img": "img/burgero/22.webp"
+     },
+     {
+      "name": "The Lebanese Fried",
+      "desc": "Coleslaw salad, pickles, fries and ketchup.",
+      "price": 7,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Fried Buffalo Bomb",
+      "desc": "2× fried Mexican cheesy jalapeños, lolo verde, tomato, Louisiana buffalo sauce and garlic mayo.",
+      "price": 9,
+      "variants": [],
+      "img": "img/burgero/24.webp"
+     },
+     {
+      "name": "Crunchy Hickory Fried",
+      "desc": "Sweet corn, flavored nachos, lolo verde, tomato, mayo, hickory BBQ, and our signature herby blue sauce.",
+      "price": 9,
+      "variants": [],
+      "img": "img/burgero/28.webp"
+     },
+     {
+      "name": "The Mozz Fried Chicken",
+      "desc": "Premium mozzarella patty, lolo verde, tomato, special honey mustard and BBQ mayo.",
+      "price": 9,
+      "variants": [],
+      "img": "img/burgero/17.webp"
+     },
+     {
+      "name": "Fried Honey Bun",
+      "desc": "Premium mozzarella patty, fresh mushroom, rocca and our special honey mustard sauce.",
+      "price": 9,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Starters",
+    "items": [
+     {
+      "name": "Onion Rings",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": "img/burgero/36.webp"
+     },
+     {
+      "name": "Mexican Bombs",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": "img/burgero/37.webp"
+     },
+     {
+      "name": "Mozzarella Sticks",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": "img/burgero/38.webp"
+     },
+     {
+      "name": "Chicken Nuggets",
+      "desc": "",
+      "price": 5.5,
+      "variants": [],
+      "img": "img/burgero/39.webp"
+     },
+     {
+      "name": "Cheddar Sticks",
+      "desc": "",
+      "price": 5.5,
+      "variants": [],
+      "img": "img/burgero/40.webp"
+     },
+     {
+      "name": "Chicken Wings",
+      "desc": "",
+      "price": 4,
+      "variants": [
+       [
+        "6 pcs",
+        4
+       ],
+       [
+        "12 pcs",
+        7
+       ]
+      ],
+      "img": "img/burgero/49.webp"
+     },
+     {
+      "name": "Let's Eat",
+      "desc": "6 chicken wings, 2 mozzarella sticks, 2 cheddar sticks, 4 nuggets, 4 onion rings and 2 Mexican bombs. Comes with 4 dips of your choice.",
+      "price": 20,
+      "variants": [],
+      "img": "img/burgero/43.webp"
+     },
+     {
+      "name": "Cheesy Nachos",
+      "desc": "Nachos, mixed cheese, fine chopped onions and tomatoes, served with guacamole and sour cream dips.",
+      "price": 10,
+      "variants": [],
+      "img": "img/burgero/80.webp"
+     },
+     {
+      "name": "Truffle Fries",
+      "desc": "250g imported fries tossed in our signature truffle paste, parmesan on top, served with our truffle mushroom sauce.",
+      "price": 6.5,
+      "variants": [],
+      "img": "img/burgero/81.webp"
+     },
+     {
+      "name": "Loaded Fries",
+      "desc": "250g imported fries, mixed cheese, BBQ sauce and smash sauce. Add bacon or chicken strips if you like.",
+      "price": 8,
+      "variants": [],
+      "img": "img/burgero/82.webp"
+     },
+     {
+      "name": "Fries Box",
+      "desc": "",
+      "price": 4.25,
+      "variants": [],
+      "img": "img/burgero/35.webp"
+     },
+     {
+      "name": "Chicken Strips",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": "img/burgero/42.webp"
+     }
+    ]
+   },
+   {
+    "name": "Sandwiches",
+    "items": [
+     {
+      "name": "Fajitas Special",
+      "desc": "Special marinated chicken, ketchup, buttered fresh mushrooms, paprika, onion, mayo, Louisiana sauce and topped with melted dairy mozzarella.",
+      "price": 7,
+      "variants": [],
+      "img": "img/burgero/29.webp"
+     },
+     {
+      "name": "Chicken Tortilla",
+      "desc": "Deep-fried house-made fresh chicken strips, melted dairy mozzarella, cheddar cheese, lolo verde, tomato, topped with our signature sauces.",
+      "price": 6.5,
+      "variants": [],
+      "img": "img/burgero/30.webp"
+     }
+    ]
+   },
+   {
+    "name": "Fries",
+    "items": [
+     {
+      "name": "French Fries",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Curly Fries",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Waffle Fries",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Salads",
+    "items": [
+     {
+      "name": "Caesar's Bowl with Chicken",
+      "desc": "Chicken, Romanian lettuce topped with croutons and parmesan cheese, mixed with caesar sauce.",
+      "price": 8,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Exotic Crab Bowl",
+      "desc": "Iceberg and wild rocca, carrot, corn, twister colored pasta, fresh avocado, fresh mushroom, pineapple or mango (seasonal), strawberry, topped with crab sticks, black seeds and special exotic sauce.",
+      "price": 9,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Caesar's Bowl",
+      "desc": "Romanian lettuce topped with croutons and parmesan cheese, mixed with caesar sauce.",
+      "price": 6,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Kids corner",
+    "items": [
+     {
+      "name": "Chicken Strips Meal",
+      "desc": "3 chicken strips, French fries and a juice.",
+      "price": 7.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chicken Nuggets Meal",
+      "desc": "6 chicken nuggets, French fries and a juice.",
+      "price": 7,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Drinks · Cool beverages",
+    "items": [
+     {
+      "name": "Soft Drink",
+      "desc": "",
+      "price": 1,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Ice Tea",
+      "desc": "",
+      "price": 1,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Water",
+      "desc": "",
+      "price": 0.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Sparkling Water",
+      "desc": "",
+      "price": 1,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Drinks · Milkshakes",
+    "items": [
+     {
+      "name": "Vanilla Milkshake",
+      "desc": "",
+      "price": 5.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Strawberry Milkshake",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Oreo Milkshake",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Blueberry Milkshake",
+      "desc": "",
+      "price": 5.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lotus Milkshake",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Bueno Milkshake",
+      "desc": "",
+      "price": 5.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chocolate Milkshake",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Dessert",
+    "items": [
+     {
+      "name": "Brookie in a Pan",
+      "desc": "Topped with vanilla ice cream, loaded with melted Belgian chocolate.",
+      "price": 8,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cookie in a Pan",
+      "desc": "Topped with vanilla ice cream.",
+      "price": 8,
+      "variants": [],
+      "img": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "boneless-house",
+  "name": "Boneless House",
+  "cuisine": "Chicken · Wraps",
+  "tags": [
+   "lunch",
+   "dinner"
+  ],
+  "lat": 33.5589,
+  "lng": 35.3779,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🍗",
+  "color": "#E85D04",
+  "sections": [
+   {
+    "name": "Wraps",
+    "note": "Fries & a drink included",
+    "items": [
+     {
+      "name": "BBQ Boneless Wrap",
+      "desc": "Crispy boneless chicken in smoky BBQ sauce, rolled in a grilled tortilla.",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": "img/boneless-house/1.webp"
+     },
+     {
+      "name": "Honey Mustard Wrap",
+      "desc": "Crispy boneless chicken, honey mustard and shredded cheese, rolled and grilled.",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": "img/boneless-house/2.webp"
+     },
+     {
+      "name": "Buffalo Boneless Wrap",
+      "desc": "Crispy boneless chicken tossed in buffalo sauce, rolled in a grilled tortilla.",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": "img/boneless-house/3.webp"
+     },
+     {
+      "name": "Classic Boneless Wrap",
+      "desc": "Crispy chicken, cheddar, lettuce and tomato with garlic sauce.",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": "img/boneless-house/4.webp"
+     },
+     {
+      "name": "Mix Boneless Wrap",
+      "desc": "Crispy boneless chicken with BBQ and honey mustard, half and half.",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": "img/boneless-house/5.webp"
+     },
+     {
+      "name": "Zinger Boneless Wrap",
+      "desc": "Spicy zinger chicken, cheddar, lettuce, tomato and cocktail sauce.",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": "img/boneless-house/6.webp"
+     },
+     {
+      "name": "Twister Boneless Wrap",
+      "desc": "Crispy chicken, cheddar, lettuce, tomato and garlic sauce.",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": "img/boneless-house/7.webp"
+     }
+    ]
+   },
+   {
+    "name": "Burgers · Chicken",
+    "note": "Fries & a drink included",
+    "items": [
+     {
+      "name": "Classic Chicken Burger",
+      "desc": "Grilled chicken breast, lettuce, tomato, pickles and cocktail sauce.",
+      "price": 10.06,
+      "lbp": 900000,
+      "variants": [],
+      "img": "img/boneless-house/11.webp"
+     },
+     {
+      "name": "Nashville Chicken Burger",
+      "desc": "Hot Nashville fried chicken, creamy coleslaw, pickles and cheese sauce.",
+      "price": 10.06,
+      "lbp": 900000,
+      "variants": [],
+      "img": "img/boneless-house/12.webp"
+     },
+     {
+      "name": "Honey Mustard Burger",
+      "desc": "Crispy chicken, a fried cheese slab, lettuce, honey mustard and garlic sauce.",
+      "price": 10.06,
+      "lbp": 900000,
+      "variants": [],
+      "img": "img/boneless-house/13.webp"
+     },
+     {
+      "name": "Mushroom Chicken Burger",
+      "desc": "Grilled chicken, creamy mushroom sauce, mushrooms, cheddar and rocca.",
+      "price": 11.17,
+      "lbp": 1000000,
+      "variants": [],
+      "img": "img/boneless-house/14.webp"
+     },
+     {
+      "name": "Zinger Chicken Burger",
+      "desc": "Spicy zinger chicken, cheddar, lettuce, tomato, pickles and cocktail sauce.",
+      "price": 10.06,
+      "lbp": 900000,
+      "variants": [],
+      "img": "img/boneless-house/15.webp"
+     },
+     {
+      "name": "Dynamite Chicken Burger",
+      "desc": "Crispy chicken, dynamite sauce, lettuce, tomato and pickles.",
+      "price": 10.06,
+      "lbp": 900000,
+      "variants": [],
+      "img": "img/boneless-house/16.webp"
+     }
+    ]
+   },
+   {
+    "name": "Burgers · Beef",
+    "note": "Fries & a drink included",
+    "items": [
+     {
+      "name": "Classic Beef Burger",
+      "desc": "Beef patty, cheddar, lettuce, tomato, onions, pickles and cocktail sauce on a sesame bun.",
+      "price": 10.06,
+      "lbp": 900000,
+      "variants": [],
+      "img": "img/boneless-house/21.webp"
+     },
+     {
+      "name": "Beef Mushroom Burger",
+      "desc": "Beef patty, melted cheese, mushrooms, rocca and mushroom sauce.",
+      "price": 12.29,
+      "lbp": 1100000,
+      "variants": [],
+      "img": "img/boneless-house/22.webp"
+     },
+     {
+      "name": "Chili Beef Burger",
+      "desc": "Beef patty, cheddar, jalapeños, onions, lettuce and chili sauce.",
+      "price": 10.06,
+      "lbp": 900000,
+      "variants": [],
+      "img": "img/boneless-house/23.webp"
+     },
+     {
+      "name": "Beef BBQ Bacon Burger",
+      "desc": "Beef patty, bacon, cheddar, crispy onions, lettuce and BBQ sauce.",
+      "price": 10.06,
+      "lbp": 900000,
+      "variants": [],
+      "img": "img/boneless-house/24.webp"
+     },
+     {
+      "name": "Truffle Beef Burger",
+      "desc": "Beef patty, melted cheese, truffle mushrooms, rocca and truffle mayo.",
+      "price": 11.17,
+      "lbp": 1000000,
+      "variants": [],
+      "img": "img/boneless-house/25.webp"
+     }
+    ]
+   },
+   {
+    "name": "Wings & Strips",
+    "note": "",
+    "items": [
+     {
+      "name": "Wings",
+      "desc": "Pick your flavor: regular, barbecue, buffalo, sweet chili or honey mustard.",
+      "price": 4.47,
+      "lbp": 400000,
+      "variants": [
+       [
+        "6 pcs",
+        4.47
+       ],
+       [
+        "12 pcs",
+        7.82
+       ],
+       [
+        "18 pcs",
+        11.73
+       ],
+       [
+        "24 pcs",
+        15.08
+       ]
+      ],
+      "img": "img/boneless-house/31.webp"
+     },
+     {
+      "name": "Nashville Meal",
+      "desc": "Spicy Nashville strips with fries, coleslaw, a drink and two dips.",
+      "price": 8.94,
+      "lbp": 800000,
+      "variants": [
+       [
+        "3 pcs",
+        8.94
+       ],
+       [
+        "5 pcs",
+        10.61
+       ],
+       [
+        "20 pcs",
+        40.78
+       ]
+      ],
+      "img": "img/boneless-house/32.webp"
+     },
+     {
+      "name": "Crispy Meal",
+      "desc": "Crispy strips with fries, coleslaw, a drink and two dips.",
+      "price": 8.38,
+      "lbp": 750000,
+      "variants": [
+       [
+        "3 pcs",
+        8.38
+       ],
+       [
+        "5 pcs",
+        10.06
+       ],
+       [
+        "20 pcs",
+        38.55
+       ]
+      ],
+      "img": "img/boneless-house/33.webp"
+     }
+    ]
+   },
+   {
+    "name": "Farouj & More",
+    "note": "",
+    "items": [
+     {
+      "name": "Healthy Grilled Chicken",
+      "desc": "Flame-grilled chicken breasts with a side of mixed vegetables.",
+      "price": 8.94,
+      "lbp": 800000,
+      "variants": [],
+      "img": "img/boneless-house/41.webp"
+     },
+     {
+      "name": "Msahab Sandwich Meal",
+      "desc": "Grilled msahab chicken rolled in bread, with fries and a drink.",
+      "price": 8.94,
+      "lbp": 800000,
+      "variants": [],
+      "img": "img/boneless-house/42.webp"
+     },
+     {
+      "name": "Grilled Wings Meal",
+      "desc": "Flame-grilled wings with fries and a drink.",
+      "price": 7.26,
+      "lbp": 650000,
+      "variants": [
+       [
+        "8 pcs",
+        7.26
+       ],
+       [
+        "15 pcs",
+        10.06
+       ]
+      ],
+      "img": "img/boneless-house/43.webp"
+     },
+     {
+      "name": "½ Farouj Meal",
+      "desc": "Half a flame-grilled chicken with fries, a drink and three dips.",
+      "price": 13.41,
+      "lbp": 1200000,
+      "variants": [],
+      "img": "img/boneless-house/44.webp"
+     },
+     {
+      "name": "Farouj Msahab Box",
+      "desc": "Grilled msahab chicken with fries, drinks and dips.",
+      "price": 23.46,
+      "lbp": 2100000,
+      "variants": [],
+      "img": "img/boneless-house/45.webp"
+     }
+    ]
+   },
+   {
+    "name": "Sandwiches",
+    "note": "",
+    "items": [
+     {
+      "name": "Fajita Sub",
+      "desc": "",
+      "price": 6.7,
+      "lbp": 600000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chicken Sandwich",
+      "desc": "",
+      "price": 6.15,
+      "lbp": 550000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mexican Sandwich",
+      "desc": "",
+      "price": 6.7,
+      "lbp": 600000,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Appetizers",
+    "note": "",
+    "items": [
+     {
+      "name": "Fries",
+      "desc": "",
+      "price": 4.47,
+      "lbp": 400000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Curly Fries",
+      "desc": "",
+      "price": 5.59,
+      "lbp": 500000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Potato Wedges",
+      "desc": "",
+      "price": 2.23,
+      "lbp": 200000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cheese Balls",
+      "desc": "",
+      "price": 3.91,
+      "lbp": 350000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mozzarella Sticks",
+      "desc": "",
+      "price": 3.91,
+      "lbp": 350000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Jalapeño Bites",
+      "desc": "",
+      "price": 3.91,
+      "lbp": 350000,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Loaded",
+    "note": "",
+    "items": [
+     {
+      "name": "Loaded Fries",
+      "desc": "",
+      "price": 5.59,
+      "lbp": 500000,
+      "variants": [],
+      "img": "img/boneless-house/71.webp"
+     },
+     {
+      "name": "Boneless Fries",
+      "desc": "",
+      "price": 6.15,
+      "lbp": 550000,
+      "variants": [],
+      "img": null
+     }
+    ]
+   }
+  ],
+  "currency_note": "Prices set in L.L. by the restaurant, shown in $ at 89,500"
+ },
+ {
+  "slug": "cup-crust",
+  "name": "Cup & Crust",
+  "cuisine": "Café · Pizza · Breakfast",
+  "tags": [
+   "breakfast",
+   "lunch",
+   "dinner",
+   "desserts",
+   "coffee"
+  ],
+  "lat": 33.5634,
+  "lng": 35.3722,
+  "area": "Saida",
+  "phone": "70 333 380",
+  "emoji": "☕",
+  "color": "#7A4A2A",
+  "sections": [
+   {
+    "name": "Breakfast",
+    "items": [
+     {
+      "name": "Breakfast Menu",
+      "desc": "A full breakfast spread to share",
+      "price": 10,
+      "variants": [],
+      "img": "img/cup-crust/1.webp"
+     },
+     {
+      "name": "Zaatar Crust",
+      "desc": "Thyme, sumac, sesame & olive oil",
+      "price": 3,
+      "variants": [],
+      "img": "img/cup-crust/2.webp"
+     },
+     {
+      "name": "Cheesy Crust",
+      "desc": "Melted akkawi & mozzarella",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/3.webp"
+     },
+     {
+      "name": "Halloumi Crust",
+      "desc": "Grilled halloumi on warm crust",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/4.webp"
+     },
+     {
+      "name": "Labne Crust",
+      "desc": "Creamy labneh, mint & olive oil",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/5.webp"
+     },
+     {
+      "name": "Zaatar & Labneh Crust",
+      "desc": "The classic Saida combo",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/6.webp"
+     },
+     {
+      "name": "Zaatar/Labneh Extra",
+      "desc": "Extra loaded zaatar & labneh",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/7.webp"
+     }
+    ]
+   },
+   {
+    "name": "Pizza",
+    "items": [
+     {
+      "name": "Pizza Family Offer",
+      "desc": "Family-size feast to share",
+      "price": 28,
+      "variants": [],
+      "img": "img/cup-crust/8.webp"
+     },
+     {
+      "name": "Cup & Crust Large Pizza",
+      "desc": "Our signature large pizza",
+      "price": 20,
+      "variants": [],
+      "img": "img/cup-crust/9.webp"
+     },
+     {
+      "name": "Vegetarian Pizza",
+      "desc": "Peppers, olives, mushrooms, corn",
+      "price": 8,
+      "variants": [],
+      "img": "img/cup-crust/10.webp"
+     },
+     {
+      "name": "Pepperoni Pizza",
+      "desc": "Pepperoni & mozzarella",
+      "price": 10,
+      "variants": [],
+      "img": "img/cup-crust/11.webp"
+     },
+     {
+      "name": "Pepperoni Fusion",
+      "desc": "Pepperoni with a fusion twist",
+      "price": 11,
+      "variants": [],
+      "img": "img/cup-crust/12.webp"
+     },
+     {
+      "name": "Margherita Pizza",
+      "desc": "Tomato, mozzarella & basil",
+      "price": 8,
+      "variants": [],
+      "img": "img/cup-crust/13.webp"
+     },
+     {
+      "name": "Supreme Cheese Pizza",
+      "desc": "Four-cheese blend, extra melty",
+      "price": 10,
+      "variants": [],
+      "img": "img/cup-crust/14.webp"
+     },
+     {
+      "name": "Chicken BBQ Pizza",
+      "desc": "Chicken, BBQ sauce & onions",
+      "price": 11,
+      "variants": [],
+      "img": "img/cup-crust/15.webp"
+     },
+     {
+      "name": "Chicken Sweet & Sour Pizza",
+      "desc": "Chicken with sweet & sour glaze",
+      "price": 11,
+      "variants": [],
+      "img": "img/cup-crust/16.webp"
+     },
+     {
+      "name": "Chicken Honey Mustard Pizza",
+      "desc": "Chicken with honey mustard drizzle",
+      "price": 11,
+      "variants": [],
+      "img": "img/cup-crust/17.webp"
+     },
+     {
+      "name": "Chicken Dynamite Pizza",
+      "desc": "Chicken with spicy dynamite sauce",
+      "price": 11,
+      "variants": [],
+      "img": "img/cup-crust/18.webp"
+     },
+     {
+      "name": "Chicken Mushroom Pizza",
+      "desc": "Chicken, mushrooms & cream",
+      "price": 12,
+      "variants": [],
+      "img": "img/cup-crust/19.webp"
+     },
+     {
+      "name": "Shrimp Honey Mustard Pizza",
+      "desc": "Shrimp with honey mustard",
+      "price": 13,
+      "variants": [],
+      "img": "img/cup-crust/20.webp"
+     },
+     {
+      "name": "Shrimp Sweet & Sour Pizza",
+      "desc": "Shrimp with sweet & sour glaze",
+      "price": 13,
+      "variants": [],
+      "img": "img/cup-crust/21.webp"
+     },
+     {
+      "name": "Shrimp Dynamite Pizza",
+      "desc": "Shrimp with spicy dynamite sauce",
+      "price": 13,
+      "variants": [],
+      "img": "img/cup-crust/22.webp"
+     },
+     {
+      "name": "Cheesy Truffle Pizza",
+      "desc": "Cheese blend with truffle cream",
+      "price": 11,
+      "variants": [],
+      "img": "img/cup-crust/23.webp"
+     }
+    ]
+   },
+   {
+    "name": "Salads",
+    "items": [
+     {
+      "name": "Crab Salad",
+      "desc": "Crab, corn, lettuce & creamy dressing",
+      "price": 10,
+      "variants": [],
+      "img": "img/cup-crust/24.webp"
+     },
+     {
+      "name": "Caesar Salad",
+      "desc": "Romaine, parmesan, croutons",
+      "price": 8,
+      "variants": [],
+      "img": "img/cup-crust/25.webp"
+     },
+     {
+      "name": "Chicken Caesar Salad",
+      "desc": "Caesar with grilled chicken",
+      "price": 10,
+      "variants": [],
+      "img": "img/cup-crust/26.webp"
+     },
+     {
+      "name": "Chinese Salad",
+      "desc": "Crispy noodles, cabbage, sesame dressing",
+      "price": 10,
+      "variants": [],
+      "img": "img/cup-crust/27.webp"
+     },
+     {
+      "name": "Grilled Halloumi Salad",
+      "desc": "Greens with grilled halloumi",
+      "price": 10,
+      "variants": [],
+      "img": "img/cup-crust/28.webp"
+     },
+     {
+      "name": "Rocca Salad",
+      "desc": "Rocca, tomato, onion & sumac",
+      "price": 8,
+      "variants": [],
+      "img": "img/cup-crust/29.webp"
+     }
+    ]
+   },
+   {
+    "name": "Dessert",
+    "items": [
+     {
+      "name": "Waffle",
+      "desc": "Warm waffle, your favourite topping",
+      "price": 6,
+      "variants": [],
+      "img": "img/cup-crust/30.webp"
+     },
+     {
+      "name": "Nutella Crepe",
+      "desc": "Loaded with Nutella",
+      "price": 7,
+      "variants": [],
+      "img": "img/cup-crust/31.webp"
+     },
+     {
+      "name": "Kinder Crepe",
+      "desc": "Kinder chocolate crepe",
+      "price": 7,
+      "variants": [],
+      "img": "img/cup-crust/32.webp"
+     },
+     {
+      "name": "Lotus Crepe",
+      "desc": "Lotus spread & biscuit crumble",
+      "price": 7,
+      "variants": [],
+      "img": "img/cup-crust/33.webp"
+     },
+     {
+      "name": "Strawberry Crepe",
+      "desc": "Fresh strawberries & chocolate",
+      "price": 7,
+      "variants": [],
+      "img": "img/cup-crust/34.webp"
+     },
+     {
+      "name": "Fettuccini Crepe",
+      "desc": "Crepe ribbons drowned in chocolate",
+      "price": 8,
+      "variants": [],
+      "img": "img/cup-crust/35.webp"
+     },
+     {
+      "name": "Pistachio Crepe",
+      "desc": "Pistachio cream crepe",
+      "price": 9,
+      "variants": [],
+      "img": "img/cup-crust/36.webp"
+     },
+     {
+      "name": "Mix Crepe",
+      "desc": "A mix of our best spreads",
+      "price": 8,
+      "variants": [],
+      "img": "img/cup-crust/37.webp"
+     },
+     {
+      "name": "Ice Cream Scoop",
+      "desc": "One scoop, any flavour",
+      "price": 2,
+      "variants": [],
+      "img": "img/cup-crust/38.webp"
+     },
+     {
+      "name": "Lazy Cake",
+      "desc": "Chocolate biscuit lazy cake",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/39.webp"
+     },
+     {
+      "name": "Cinnamon Roll",
+      "desc": "Soft roll, cinnamon glaze",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/40.webp"
+     },
+     {
+      "name": "Lotus Cinnamon Roll",
+      "desc": "Cinnamon roll with Lotus",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/41.webp"
+     },
+     {
+      "name": "Pistachio Cinnamon Roll",
+      "desc": "Cinnamon roll with pistachio",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/42.webp"
+     }
+    ]
+   },
+   {
+    "name": "Hot Drinks",
+    "items": [
+     {
+      "name": "Hot Chocolate",
+      "desc": "Rich & creamy",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/43.webp"
+     },
+     {
+      "name": "Sahlab",
+      "desc": "Warm sahlab, cinnamon & nuts",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/44.webp"
+     },
+     {
+      "name": "Breakfast Tea",
+      "desc": "",
+      "price": 2.2,
+      "variants": [],
+      "img": "img/cup-crust/45.webp"
+     },
+     {
+      "name": "Karak Tea",
+      "desc": "Spiced milk tea",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/46.webp"
+     },
+     {
+      "name": "Green Garden Tea",
+      "desc": "",
+      "price": 2.2,
+      "variants": [],
+      "img": "img/cup-crust/47.webp"
+     },
+     {
+      "name": "Earl Grey Tea",
+      "desc": "",
+      "price": 2.2,
+      "variants": [],
+      "img": "img/cup-crust/48.webp"
+     },
+     {
+      "name": "Red Berries Tea",
+      "desc": "",
+      "price": 3,
+      "variants": [],
+      "img": "img/cup-crust/49.webp"
+     },
+     {
+      "name": "Lemon Mint Tea",
+      "desc": "",
+      "price": 3,
+      "variants": [],
+      "img": "img/cup-crust/50.webp"
+     },
+     {
+      "name": "Special Flavoured Tea",
+      "desc": "",
+      "price": 3,
+      "variants": [],
+      "img": "img/cup-crust/51.webp"
+     },
+     {
+      "name": "Espresso Single",
+      "desc": "",
+      "price": 2.5,
+      "variants": [],
+      "img": "img/cup-crust/52.webp"
+     },
+     {
+      "name": "Espresso Double",
+      "desc": "",
+      "price": 2.5,
+      "variants": [],
+      "img": "img/cup-crust/53.webp"
+     },
+     {
+      "name": "Nescafe",
+      "desc": "",
+      "price": 3.3,
+      "variants": [],
+      "img": "img/cup-crust/54.webp"
+     },
+     {
+      "name": "Nescafe Gold",
+      "desc": "",
+      "price": 3.5,
+      "variants": [],
+      "img": "img/cup-crust/55.webp"
+     },
+     {
+      "name": "Cappuccino",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/56.webp"
+     },
+     {
+      "name": "Turkish Coffee (Rakwe)",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/57.webp"
+     },
+     {
+      "name": "Turkish Large (Rakwe)",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": "img/cup-crust/58.webp"
+     },
+     {
+      "name": "Americano",
+      "desc": "",
+      "price": 3.7,
+      "variants": [],
+      "img": "img/cup-crust/59.webp"
+     },
+     {
+      "name": "Large Tea Pot",
+      "desc": "To share",
+      "price": 6,
+      "variants": [],
+      "img": "img/cup-crust/60.webp"
+     }
+    ]
+   },
+   {
+    "name": "Cold Drinks",
+    "items": [
+     {
+      "name": "Charcoal Magic",
+      "desc": "Our black signature",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/61.webp"
+     },
+     {
+      "name": "Milkshakes",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/62.webp"
+     },
+     {
+      "name": "Lotus Milkshake",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": "img/cup-crust/63.webp"
+     },
+     {
+      "name": "Pistachio Milkshake",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": "img/cup-crust/64.webp"
+     },
+     {
+      "name": "Smoothies",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/65.webp"
+     },
+     {
+      "name": "Fresh Lemonade",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/66.webp"
+     },
+     {
+      "name": "Minted Lemonade",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/67.webp"
+     },
+     {
+      "name": "Tropical Lemonade",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/68.webp"
+     },
+     {
+      "name": "Fresh Orange",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/69.webp"
+     },
+     {
+      "name": "Mojito",
+      "desc": "Virgin mojito",
+      "price": 6,
+      "variants": [],
+      "img": "img/cup-crust/70.webp"
+     },
+     {
+      "name": "UBE Royale",
+      "desc": "Purple ube signature",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/71.webp"
+     },
+     {
+      "name": "Green Velvet",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/72.webp"
+     },
+     {
+      "name": "Soft Drinks",
+      "desc": "",
+      "price": 2.2,
+      "variants": [],
+      "img": "img/cup-crust/73.webp"
+     },
+     {
+      "name": "Sparkling Water",
+      "desc": "",
+      "price": 2,
+      "variants": [],
+      "img": "img/cup-crust/74.webp"
+     },
+     {
+      "name": "Water",
+      "desc": "",
+      "price": 1,
+      "variants": [],
+      "img": "img/cup-crust/75.webp"
+     }
+    ]
+   },
+   {
+    "name": "Iced Coffee",
+    "items": [
+     {
+      "name": "Peach Iced Tea",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": "img/cup-crust/76.webp"
+     },
+     {
+      "name": "Tiramisu Iced Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/77.webp"
+     },
+     {
+      "name": "Brulee Iced Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/78.webp"
+     },
+     {
+      "name": "Matcha Iced",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/79.webp"
+     },
+     {
+      "name": "Caramel Macchiato Iced",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/80.webp"
+     },
+     {
+      "name": "Vanilla Iced Coffee",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/81.webp"
+     },
+     {
+      "name": "Hazelnut Iced Coffee",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/82.webp"
+     },
+     {
+      "name": "Mocha Iced Coffee",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/83.webp"
+     },
+     {
+      "name": "White Mocha Iced Coffee",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/84.webp"
+     },
+     {
+      "name": "Irish Iced Coffee",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/85.webp"
+     },
+     {
+      "name": "Spanish Iced Coffee",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/86.webp"
+     },
+     {
+      "name": "Basic Iced Coffee",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/87.webp"
+     }
+    ]
+   },
+   {
+    "name": "Latte",
+    "items": [
+     {
+      "name": "Caramel Macchiato",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/88.webp"
+     },
+     {
+      "name": "Vanilla Latte",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/89.webp"
+     },
+     {
+      "name": "Mocha Latte",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/90.webp"
+     },
+     {
+      "name": "White Mocha Latte",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/91.webp"
+     },
+     {
+      "name": "Irish Latte",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/92.webp"
+     },
+     {
+      "name": "Cookies Latte",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/93.webp"
+     },
+     {
+      "name": "Spanish Latte",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/94.webp"
+     },
+     {
+      "name": "Matcha Latte",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/95.webp"
+     },
+     {
+      "name": "Hazelnut Latte",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/96.webp"
+     },
+     {
+      "name": "Basic Latte",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": "img/cup-crust/97.webp"
+     }
+    ]
+   },
+   {
+    "name": "Frappé",
+    "items": [
+     {
+      "name": "4 Beans Frappé",
+      "desc": "Four-bean signature",
+      "price": 6.5,
+      "variants": [],
+      "img": "img/cup-crust/98.webp"
+     },
+     {
+      "name": "Caramel Frappé",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/99.webp"
+     },
+     {
+      "name": "Mocha Frappé",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/100.webp"
+     },
+     {
+      "name": "Vanilla Frappé",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/101.webp"
+     },
+     {
+      "name": "Hazelnut Frappé",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/102.webp"
+     },
+     {
+      "name": "White Mocha Frappé",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/103.webp"
+     },
+     {
+      "name": "Irish Frappé",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": "img/cup-crust/104.webp"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "al-dar",
+  "name": "Al Dar Resto Café",
+  "cuisine": "Lebanese · Grills · Café",
+  "tags": [
+   "breakfast",
+   "lunch",
+   "dinner",
+   "coffee"
+  ],
+  "lat": 33.5528,
+  "lng": 35.3818,
+  "area": "Al Shamaa Highway, Saida",
+  "phone": "70 006 464",
+  "emoji": "🥙",
+  "color": "#2E5E4E",
+  "sections": [
+   {
+    "name": "Offer for two",
+    "items": [
+     {
+      "name": "Offer for two",
+      "name_ar": "تشكيلة أكل لشخصين بتكمّل أحلى قعدة",
+      "desc": "Lahm bi ajeen, Half kilo mixed grill, Tabbouleh or fattoush, Cheese rakakat, Moutabbal or hummus, Fries, Fruit platter, Coffee",
+      "price": 30,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Breakfast",
+    "items": [
+     {
+      "name": "Cheese man'oushe",
+      "name_ar": "منقوشة جبنة",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Za'atar man'oushe",
+      "name_ar": "منقوشة زعتر",
+      "desc": "",
+      "price": 1.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Za'atar & labneh",
+      "name_ar": "منقوشة زعتر ولبنة",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Za'atar & cheese",
+      "name_ar": "منقوشة زعتر وجبنة",
+      "desc": "",
+      "price": 3,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Kishk man'oushe",
+      "name_ar": "منقوشة كشك",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cheese & sujuk",
+      "name_ar": "منقوشة جبنة وسجق",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Meat man'oushe",
+      "name_ar": "منقوشة لحمة",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Plain omelette",
+      "name_ar": "أومليت سادة",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cheese omelette",
+      "name_ar": "أومليت بالجبنة",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Turkey omelette",
+      "name_ar": "أومليت بالحبش",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Mezze & Starters",
+    "items": [
+     {
+      "name": "Hummus",
+      "name_ar": "حمص",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Beiruti hummus",
+      "name_ar": "حمص بيروتي",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Hummus with meat",
+      "name_ar": "حمص بلحمة",
+      "desc": "",
+      "price": 8,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Moutabbal",
+      "name_ar": "متبل",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Vine leaves",
+      "name_ar": "ورق عنب",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Hindbeh",
+      "name_ar": "هندبة",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Fried kibbeh",
+      "name_ar": "كبة مقلية",
+      "desc": "",
+      "price": 7,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Kafta arayes",
+      "name_ar": "عرايس كفتة",
+      "desc": "",
+      "price": 8,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Makanek",
+      "name_ar": "مقانق",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Sujuk",
+      "name_ar": "سجق",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cheese rakakat",
+      "name_ar": "رقاقات جبنة",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lahm bi ajeen (dozen)",
+      "name_ar": "دزينة لحم بعجين",
+      "desc": "",
+      "price": 7,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mlessi plate",
+      "name_ar": "صحن ملسي",
+      "desc": "",
+      "price": 7,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Frakeh plate",
+      "name_ar": "صحن فراكي",
+      "desc": "",
+      "price": 7,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Raw meat platter",
+      "name_ar": "طبلية نيّ",
+      "desc": "",
+      "price": 25,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Batata harra",
+      "name_ar": "بطاطا حرة",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "French fries",
+      "name_ar": "بطاطا مقلية",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Potato wedges",
+      "name_ar": "بطاطا ودجز",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chicken tenders",
+      "name_ar": "تندرز الدجاج",
+      "desc": "",
+      "price": 7,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mozzarella sticks",
+      "name_ar": "أصابع الموزاريلا",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Grills",
+    "items": [
+     {
+      "name": "Mixed grill · small",
+      "name_ar": "مشاوي مشكل صغير",
+      "desc": "",
+      "price": 15,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mixed grill · 1 kg",
+      "name_ar": "مشاوي مشكل كيلو",
+      "desc": "",
+      "price": 25,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mixed grill · 1.5 kg",
+      "name_ar": "مشاوي مشكل كيلو ونص",
+      "desc": "",
+      "price": 40,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mixed lamb grill · small",
+      "name_ar": "مشاوي مشكل غنم صغير",
+      "desc": "",
+      "price": 17,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mixed lamb grill · 1 kg",
+      "name_ar": "مشاوي مشكل غنم كيلو",
+      "desc": "",
+      "price": 35,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Taouk · 1 kg",
+      "name_ar": "كيلو طاووق",
+      "desc": "",
+      "price": 25,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Veal kafta · 1 kg",
+      "name_ar": "كيلو كفتة عجل",
+      "desc": "",
+      "price": 20,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Veal cubes · 1 kg",
+      "name_ar": "كيلو شقف عجل",
+      "desc": "",
+      "price": 25,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lamb kafta · 1 kg",
+      "name_ar": "كيلو كفتة غنم",
+      "desc": "",
+      "price": 22,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lamb cubes · 1 kg",
+      "name_ar": "كيلو شقف غنم",
+      "desc": "",
+      "price": 40,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lahm bi ajeen · 1 kg",
+      "name_ar": "كيلو لحم بعجين",
+      "desc": "",
+      "price": 27,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lamb lahm bi ajeen · 1 kg",
+      "name_ar": "كيلو لحم بعجين غنم",
+      "desc": "",
+      "price": 32,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Taouk meal",
+      "name_ar": "وجبة طاووق",
+      "desc": "",
+      "price": 12,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Kafta meal",
+      "name_ar": "وجبة كفتة",
+      "desc": "",
+      "price": 10,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Kebab meal",
+      "name_ar": "وجبة كباب",
+      "desc": "",
+      "price": 10,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Veal meal",
+      "name_ar": "وجبة لحم عجل",
+      "desc": "",
+      "price": 13,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lamb meal",
+      "name_ar": "وجبة لحم غنم",
+      "desc": "",
+      "price": 15,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Escalope meal",
+      "name_ar": "وجبة اسكالوب",
+      "desc": "",
+      "price": 13,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Kafta mashwish",
+      "name_ar": "مشويش كفتة",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Taouk sandwich",
+      "name_ar": "سندويش طاووق",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Beef cubes sandwich",
+      "name_ar": "سندويش شقف بقر",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Main Dishes",
+    "items": [
+     {
+      "name": "Spiced steak",
+      "name_ar": "ستيك بالبهارات",
+      "desc": "",
+      "price": 12,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Steak with mushroom sauce",
+      "name_ar": "ستيك بالفطر",
+      "desc": "",
+      "price": 12,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Grilled chicken with mushroom",
+      "name_ar": "دجاج مشوي بالفطر",
+      "desc": "",
+      "price": 12,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lamb chops · 1 kg",
+      "name_ar": "كيلو ريش",
+      "desc": "",
+      "price": 40,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Salads",
+    "items": [
+     {
+      "name": "Tabbouleh",
+      "name_ar": "تبولة",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Fattoush",
+      "name_ar": "فتوش",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Raheb salad",
+      "name_ar": "سلطة الراهب",
+      "desc": "",
+      "price": 9.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Rocca & mushroom",
+      "name_ar": "روكا مشروم",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chicken Caesar",
+      "name_ar": "سلطة سيزر الدجاج",
+      "desc": "",
+      "price": 9,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Classic Caesar",
+      "name_ar": "سلطة سيزر الكلاسيكية",
+      "desc": "",
+      "price": 7,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Crab salad",
+      "name_ar": "سلطة كراب",
+      "desc": "",
+      "price": 9,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Pizza",
+    "items": [
+     {
+      "name": "Margherita",
+      "name_ar": "بيتزا مارغريتا",
+      "desc": "",
+      "price": 8,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Pepperoni",
+      "name_ar": "بيتزا بيبروني",
+      "desc": "",
+      "price": 10,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Four cheese",
+      "name_ar": "بيتزا الأجبان الأربعة",
+      "desc": "",
+      "price": 11,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Vegetable",
+      "name_ar": "بيتزا بالخضار",
+      "desc": "",
+      "price": 10,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Burgers & Pasta",
+    "items": [
+     {
+      "name": "Al Dar burger",
+      "name_ar": "برغر الدار",
+      "desc": "",
+      "price": 11,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lebanese burger",
+      "name_ar": "برغر لبناني",
+      "desc": "",
+      "price": 9,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mushroom burger",
+      "name_ar": "برغر الفطر",
+      "desc": "",
+      "price": 12,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Classic fettuccine",
+      "name_ar": "فيتوتشيني كلاسيك",
+      "desc": "",
+      "price": 10,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chicken fettuccine",
+      "name_ar": "فيتوتشيني دجاج",
+      "desc": "",
+      "price": 13,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Hot Drinks · Coffee",
+    "items": [
+     {
+      "name": "Espresso",
+      "name_ar": "إسبريسو",
+      "desc": "",
+      "price": 2,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Double espresso",
+      "name_ar": "إسبريسو دبل",
+      "desc": "",
+      "price": 3.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lungo",
+      "name_ar": "لونغو",
+      "desc": "",
+      "price": 3,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Decaf",
+      "name_ar": "منزوع الكافيين",
+      "desc": "",
+      "price": 2.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Double decaf",
+      "name_ar": "منزوع الكافيين دبل",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Americano",
+      "name_ar": "أمريكانو",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Turkish coffee",
+      "name_ar": "قهوة تركية",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Drip coffee",
+      "name_ar": "قهوة مقطرة",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Nescafé",
+      "name_ar": "نسكافيه",
+      "desc": "",
+      "price": 4.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "V60",
+      "name_ar": "قهوة V60",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "French press",
+      "name_ar": "فرنش بريس",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cortado",
+      "name_ar": "كورتادو",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Flat white",
+      "name_ar": "فلات وايت",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cappuccino",
+      "name_ar": "كابتشينو",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Caffè latte",
+      "name_ar": "كافيه لاتيه",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Latte macchiato",
+      "name_ar": "لاتيه ماكياتو",
+      "desc": "",
+      "price": 5.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Hot chocolate",
+      "name_ar": "شوكولاتة ساخنة",
+      "desc": "",
+      "price": 5.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mocha latte",
+      "name_ar": "موكا لاتيه",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Flavoured latte",
+      "name_ar": "لاتيه منكه",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Spanish latte",
+      "name_ar": "سبانيش لاتيه",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "White mocha latte",
+      "name_ar": "وايت موكا لاتيه",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Matcha latte",
+      "name_ar": "ماتشا لاتيه",
+      "desc": "",
+      "price": 7,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Affogato",
+      "name_ar": "أفوجاتو",
+      "desc": "",
+      "price": 7.5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Hot Drinks · Tea",
+    "items": [
+     {
+      "name": "Flavoured tea",
+      "name_ar": "شاي منكه",
+      "desc": "",
+      "price": 3,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Tea pot",
+      "name_ar": "ابريق شاي",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Cold Drinks · Iced coffee",
+    "items": [
+     {
+      "name": "Iced americano",
+      "name_ar": "أمريكانو مثلج",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Iced latte",
+      "name_ar": "لاتيه مثلج",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cold drip",
+      "name_ar": "كولد دريب",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Iced flavoured latte",
+      "name_ar": "لاتيه مثلج منكه",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Iced Spanish latte",
+      "name_ar": "سبانيش لاتيه مثلج",
+      "desc": "",
+      "price": 5.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Iced matcha latte",
+      "name_ar": "ماتشا لاتيه مثلج",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Cold Drinks · Frappuccino",
+    "items": [
+     {
+      "name": "Caramel frappé",
+      "name_ar": "كراميل فرابيه",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Salted caramel frappé",
+      "name_ar": "سولتيد كراميل فرابيه",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mocha frappé",
+      "name_ar": "موكا فرابيه",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Irish frappé",
+      "name_ar": "أيريش فرابيه",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Matcha frappé",
+      "name_ar": "ماتشا فرابيه",
+      "desc": "",
+      "price": 7,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Cold Drinks · Iced tea",
+    "items": [
+     {
+      "name": "Lemon",
+      "name_ar": "شاي مثلج بالليمون",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mango",
+      "name_ar": "شاي مثلج بالمانجو",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Peach",
+      "name_ar": "شاي مثلج بالخوخ",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Wild berry",
+      "name_ar": "شاي مثلج بالتوت البري",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Cold Drinks · Mojito",
+    "items": [
+     {
+      "name": "Blue drink",
+      "name_ar": "مشروب أزرق (بلو درينك)",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Basil lemonade",
+      "name_ar": "ليمو ناضة بالريحان",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Pomegranate mojito",
+      "name_ar": "موخيتو الرمان",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "fayez-burger",
+  "name": "Fayez Burger",
+  "cuisine": "Burgers · Subs",
+  "tags": [
+   "lunch",
+   "dinner"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "",
+  "phone": "70 868 605",
+  "emoji": "🍟",
+  "color": "#F2A900",
+  "sections": [
+   {
+    "name": "Starters",
+    "items": [
+     {
+      "name": "Mushroom Fries",
+      "desc": "fries, mushroom sauce, mushroom pieces and mozzarella cheese",
+      "price": 6.03,
+      "lbp": 540000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "French Fries",
+      "desc": "served with cocktail sauce (small)",
+      "price": 5.25,
+      "lbp": 470000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mozzarella Sticks",
+      "desc": "",
+      "price": 2.91,
+      "lbp": 260000,
+      "variants": [
+       [
+        "2 pieces",
+        2.91
+       ],
+       [
+        "5 pieces",
+        3.58
+       ]
+      ],
+      "img": null
+     },
+     {
+      "name": "Cheesy Fries",
+      "desc": "mix of mozzarella cheese and cheddar with fries (small)",
+      "price": 5.92,
+      "lbp": 530000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Buffalo Fries",
+      "desc": "fries, melted cheese, buffalo sauce and jalapeños (small)",
+      "price": 5.92,
+      "lbp": 530000,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Sandwiches",
+    "items": [
+     {
+      "name": "Bazooka Sandwich",
+      "desc": "chicken breast, mayonnaise, corn, lettuce, pickles, sauce avocado and mozzarella cheese",
+      "price": 6.7,
+      "lbp": 600000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mushroom Sandwich",
+      "desc": "mayonnaise, chicken breast, corn, mushroom sauce, mushroom pieces, mozzarella",
+      "price": 6.15,
+      "lbp": 550000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chicken Sub Sandwich",
+      "desc": "chicken breast, mayo, corn, pickles, lettuce, soy sauce and mozzarella cheese",
+      "price": 5.59,
+      "lbp": 500000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chicken Mexican Sandwich",
+      "desc": "chicken breast, onions, bell pepper, tomatoes, jalapeños, buffalo sauce, mozzarella",
+      "price": 5.81,
+      "lbp": 520000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Francisco Sandwich",
+      "desc": "chicken breast, soy sauce, mozzarella cheese, mayo, corn, pickles, lettuce and avocado sauce",
+      "price": 6.03,
+      "lbp": 540000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Tawouk Sandwich",
+      "desc": "tawouk, mayo, corn, pickles, lettuce and cocktail sauce",
+      "price": 5.92,
+      "lbp": 530000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Escalope Sandwich",
+      "desc": "escalope, mayo, corn, pickles, lettuce, cocktail sauce, BBQ sauce, Fayez sauce (2 pieces)",
+      "price": 5.92,
+      "lbp": 530000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Crispy Sandwich",
+      "desc": "crispy, mayo, corn, pickles, lettuce, cocktail sauce, BBQ sauce, Fayez sauce and cheddar (2 pieces)",
+      "price": 5.92,
+      "lbp": 530000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Fajita Sandwich",
+      "desc": "chicken breast, corn, pickles, onions, bell pepper, mushrooms, fajita sauce, avocado sauce",
+      "price": 6.7,
+      "lbp": 600000,
+      "variants": [],
+      "img": "img/fayez-burger/fajita-sandwich.webp"
+     },
+     {
+      "name": "Pika Sandwich",
+      "desc": "chicken breast, mayo, corn, pickles, mushroom sauce, mushrooms, mozzarella",
+      "price": 6.26,
+      "lbp": 560000,
+      "variants": [],
+      "img": "img/fayez-burger/pika-sandwich.webp"
+     },
+     {
+      "name": "BBQ Sandwich",
+      "desc": "chicken breast, caramelized onions, mushrooms, BBQ sauce, mozzarella cheese",
+      "price": 5.92,
+      "lbp": 530000,
+      "variants": [],
+      "img": "img/fayez-burger/bbq-sandwich.webp"
+     }
+    ]
+   },
+   {
+    "name": "Burgers",
+    "items": [
+     {
+      "name": "BBQ Burger",
+      "desc": "mayo, corn, pickles, lettuce, caramelized onions and mushrooms, cocktail sauce, BBQ sauce",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mini Burger",
+      "desc": "chicken patty, fries and ketchup",
+      "price": 6.93,
+      "lbp": 620000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Smoke House Burger",
+      "desc": "mayonnaise, corn, pickles, lettuce, grilled onions, cocktail sauce, Fayez sauce, BBQ sauce",
+      "price": 7.6,
+      "lbp": 680000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Uncle Burger",
+      "desc": "mayonnaise, corn, pickles, lettuce, tomatoes, onions, jalapeños, Doritos chips",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Classic Burger",
+      "desc": "your choice of beef or chicken patty, lettuce, corn, pickles, onions, bell pepper, tomatoes",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": "img/fayez-burger/classic-burger.webp"
+     },
+     {
+      "name": "Fajita Burger",
+      "desc": "corn, pickles, onions, bell pepper, mushrooms, mozzarella cheese, fajita sauce",
+      "price": 7.71,
+      "lbp": 690000,
+      "variants": [],
+      "img": "img/fayez-burger/fajita-burger.webp"
+     },
+     {
+      "name": "Honey Mustard Burger",
+      "desc": "lettuce, corn, pickles, tomatoes, mayo and honey mustard sauce",
+      "price": 7.6,
+      "lbp": 680000,
+      "variants": [],
+      "img": "img/fayez-burger/honey-mustard-burger.webp"
+     },
+     {
+      "name": "Mushroom Burger",
+      "desc": "your choice of chicken or beef patty, corn, mozzarella cheese, mayo, cocktail sauce",
+      "price": 7.6,
+      "lbp": 680000,
+      "variants": [],
+      "img": "img/fayez-burger/mushroom-burger.webp"
+     },
+     {
+      "name": "Buffalo Burger",
+      "desc": "your choice of chicken or beef patty, lettuce, corn, pickles, bell pepper, jalapeños, mayo",
+      "price": 7.82,
+      "lbp": 700000,
+      "variants": [],
+      "img": "img/fayez-burger/buffalo-burger.webp"
+     },
+     {
+      "name": "Bazooka Burger",
+      "desc": "double chicken breast, lettuce, corn, pickles, onions, mayo, tomatoes, bell pepper, mozzarella",
+      "price": 8.04,
+      "lbp": 720000,
+      "variants": [],
+      "img": "img/fayez-burger/bazooka-burger.webp"
+     },
+     {
+      "name": "Fayez Burger",
+      "desc": "fried chicken, lettuce, corn, pickles, cocktail sauce, BBQ sauce, Fayez sauce and cheddar (3 pieces)",
+      "price": 7.93,
+      "lbp": 710000,
+      "variants": [],
+      "img": "img/fayez-burger/fayez-burger.webp"
+     },
+     {
+      "name": "Crazy Burger",
+      "desc": "crispy chicken, lettuce, corn, pickles, cocktail sauce, BBQ sauce, Fayez sauce and cheddar (4 pieces)",
+      "price": 7.93,
+      "lbp": 710000,
+      "variants": [],
+      "img": "img/fayez-burger/crazy-burger.webp"
+     },
+     {
+      "name": "Bulldozer Burger",
+      "desc": "zinger fried chicken breasts, mayo, corn, pickles, lettuce, cocktail sauce, Fayez sauce (2 pieces)",
+      "price": 8.27,
+      "lbp": 740000,
+      "variants": [],
+      "img": "img/fayez-burger/bulldozer-burger.webp"
+     }
+    ]
+   },
+   {
+    "name": "Pasta",
+    "items": [
+     {
+      "name": "Mushroom Pasta",
+      "desc": "pasta, mushroom mix, mushrooms, chicken breast and mozzarella cheese",
+      "price": 9.5,
+      "lbp": 850000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Buffalo Pasta",
+      "desc": "pasta, buffalo mix, minced beef and mozzarella cheese",
+      "price": 9.5,
+      "lbp": 850000,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Platters",
+    "items": [
+     {
+      "name": "Crispy Plate",
+      "desc": "crispy, coleslaw, fries and sauces",
+      "price": 10.28,
+      "lbp": 920000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Escalope Plate",
+      "desc": "escalope, coleslaw, fries and sauces",
+      "price": 10.28,
+      "lbp": 920000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mushroom Plate",
+      "desc": "grilled chicken breast, mushroom mix, mushrooms, coleslaw, fries and sauces",
+      "price": 10.39,
+      "lbp": 930000,
+      "variants": [],
+      "img": "img/fayez-burger/mushroom-plate.webp"
+     },
+     {
+      "name": "Honey Plate",
+      "desc": "grilled chicken breast, honey mustard sauce, coleslaw, fries and sauces",
+      "price": 10.28,
+      "lbp": 920000,
+      "variants": [],
+      "img": "img/fayez-burger/honey-plate.webp"
+     },
+     {
+      "name": "Grilled Chicken Plate",
+      "desc": "grilled chicken breast, coleslaw, fries and sauces",
+      "price": 10.06,
+      "lbp": 900000,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Dips & Sauces",
+    "items": [
+     {
+      "name": "Cheddar Cup",
+      "desc": "cheddar sauce",
+      "price": 0.95,
+      "lbp": 85000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "BBQ Cup",
+      "desc": "BBQ sauce",
+      "price": 0.34,
+      "lbp": 30000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cocktail Cup",
+      "desc": "cocktail sauce",
+      "price": 0.34,
+      "lbp": 30000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Sauce Fayez Cup",
+      "desc": "the house sauce",
+      "price": 0.34,
+      "lbp": 30000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Honey Mustard Cup",
+      "desc": "honey mustard sauce",
+      "price": 0.34,
+      "lbp": 30000,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Beverages",
+    "items": [
+     {
+      "name": "Soft Drinks",
+      "desc": "Pepsi, Mirinda or 7UP",
+      "price": 1.34,
+      "lbp": 120000,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Water",
+      "desc": " (small)",
+      "price": 0.56,
+      "lbp": 50000,
+      "variants": [],
+      "img": null
+     }
+    ]
+   }
+  ],
+  "currency_note": "Prices set in L.L. by the restaurant, shown in $ at 89,500",
+  "hours": "12 PM – 12 AM, closed Wednesday"
+ },
+ {
+  "slug": "lavender-lounge",
+  "name": "Lavender Lounge",
+  "cuisine": "Lounge · Cocktails · Desserts",
+  "tags": [
+   "desserts",
+   "coffee",
+   "cocktails"
+  ],
+  "lat": 33.545311326779,
+  "lng": 35.407760739326,
+  "area": "Ain El Delb, Saida",
+  "phone": "81 097 858",
+  "emoji": "🍸",
+  "color": "#7B5EA7",
+  "sections": [
+   {
+    "name": "Hot Beverages",
+    "items": [
+     {
+      "name": "Espresso",
+      "desc": "",
+      "price": 2,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Doppio",
+      "desc": "Double espresso",
+      "price": 3,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Americano",
+      "desc": "",
+      "price": 3,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Cappuccino",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Hot Chocolate",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Rakwa",
+      "desc": "Lebanese coffee, served in a rakwa",
+      "price": 3,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Decaf Coffee",
+      "desc": "",
+      "price": 2,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Tea",
+      "desc": "",
+      "price": 2,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Tea Selection",
+      "desc": "Ask for today’s teas",
+      "price": 3,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Nescafé",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Lattes",
+    "items": [
+     {
+      "name": "Coffee Latte",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mocha Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Caramel Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Hazelnut Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Vanilla Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Tiramisu Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Iced Lattes",
+    "items": [
+     {
+      "name": "Mocha Iced Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Caramel Iced Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Hazelnut Iced Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Vanilla Iced Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Tiramisu Iced Latte",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Frappés",
+    "items": [
+     {
+      "name": "Mocha Frappé",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Caramel Frappé",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "White Mocha Frappé",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Tiramisu Frappé",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Vanilla Frappé",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Milkshakes",
+    "items": [
+     {
+      "name": "Lavender Milkshake",
+      "desc": "The house favourite",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Pistachio Milkshake",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lotus Milkshake",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Oreo Milkshake",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Caramel Milkshake",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chocolate Milkshake",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Strawberry Milkshake",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Blueberry Milkshake",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Vanilla Milkshake",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Smoothies",
+    "items": [
+     {
+      "name": "Mango Smoothie",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Strawberry Smoothie",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mango Strawberry Smoothie",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Blueberry Smoothie",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Exotic Smoothie",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Mocktails & Juices",
+    "items": [
+     {
+      "name": "Vana Sunset",
+      "desc": "House mocktail",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Fresh Orange Juice",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Fresh Strawberry Juice",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lemonade",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mint Lemonade",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lychee Lemonade",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Strawberry Lemonade",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Blueberry Lemonade",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Refreshers",
+    "items": [
+     {
+      "name": "Iced Tea Peach",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Iced Tea Mango",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mint Mojito",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Blueberry Mojito",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Strawberry Mojito",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Exotic Mojito",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Lychee Mojito",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Cold Beverages · Water & soft drinks",
+    "items": [
+     {
+      "name": "Water",
+      "desc": "",
+      "price": 1,
+      "variants": [
+       [
+        "Small",
+        1
+       ],
+       [
+        "Large",
+        2
+       ]
+      ],
+      "img": null
+     },
+     {
+      "name": "Sparkling Water",
+      "desc": "",
+      "price": 2,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Soft Drink",
+      "desc": "",
+      "price": 2,
+      "variants": [
+       [
+        "Pepsi",
+        2
+       ],
+       [
+        "Diet Pepsi",
+        2
+       ],
+       [
+        "7up",
+        2
+       ],
+       [
+        "Diet 7up",
+        2
+       ],
+       [
+        "Mirinda",
+        2
+       ],
+       [
+        "Diet Mirinda",
+        2
+       ]
+      ],
+      "img": null
+     },
+     {
+      "name": "Tonic",
+      "desc": "",
+      "price": 2,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Cold Beverages · Energy",
+    "items": [
+     {
+      "name": "Red Bull",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "XXL",
+      "desc": "",
+      "price": 3,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Boom Boom",
+      "desc": "",
+      "price": 3,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Cold Beverages · Beer",
+    "items": [
+     {
+      "name": "Almaza",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Almaza Light",
+      "desc": "",
+      "price": 4,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Mexican",
+      "desc": "",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Cocktails",
+    "items": [
+     {
+      "name": "Lavender Martini",
+      "desc": "Our namesake",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Gin Basil",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Margarita",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Blueberry Margarita",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Passion Fruit Martini",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Jäger Bomb",
+      "desc": "",
+      "price": 6.5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Desserts · Cakes",
+    "items": [
+     {
+      "name": "Fondant au Chocolat",
+      "desc": "Warm, with a scoop of ice cream",
+      "price": 8,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Brownies",
+      "desc": "With a scoop of ice cream",
+      "price": 7.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chocolate Biscuit Cake",
+      "desc": "",
+      "price": 7,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Strawberry Cheesecake",
+      "desc": "",
+      "price": 6,
+      "variants": [],
+      "img": null
+     }
+    ]
+   },
+   {
+    "name": "Desserts · Ice cream",
+    "items": [
+     {
+      "name": "Ice Cream Cup",
+      "desc": "3 scoops",
+      "price": 5,
+      "variants": [],
+      "img": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "soubras",
+  "name": "Soubra's",
+  "cuisine": "Burgers · Shawarma · Chicken",
+  "tags": [
+   "lunch",
+   "dinner"
+  ],
+  "lat": 33.5617022,
+  "lng": 35.3828883,
+  "area": "Rafic Hariri St., Saida",
+  "phone": "78 700 690",
+  "emoji": "🌯",
+  "color": "#B5121B",
+  "sections": [
+   {
+    "name": "Appetizers",
+    "items": [
+     {
+      "name": "Jalapeño Poppers",
+      "desc": "6 pcs of spicy, golden, crispy cheddar bites + dip",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/jalapeno-poppers.webp"
+     },
+     {
+      "name": "Legendary Cheesy Fries",
+      "desc": "French fries mixed with steak sauce, shredded mozzarella and cheddar, topped with chopped beef burger, mushrooms, smoked cocktail and steak sauce",
+      "price": 12,
+      "variants": [],
+      "img": "img/soubras/legendary-cheesy-fries.webp"
+     },
+     {
+      "name": "Mini Burger",
+      "desc": "Beef or escalope chicken, fries, pickles, coleslaw and ketchup",
+      "price": 4,
+      "variants": [],
+      "img": "img/soubras/mini-burger.webp"
+     },
+     {
+      "name": "Bang Bang Shrimps",
+      "desc": "10 pcs of fried shrimps dipped in our signature bang bang sauce",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/bangbang-shrimps.webp"
+     },
+     {
+      "name": "Chicken Nuggets",
+      "desc": "10 pcs of fried nuggets + dip",
+      "price": 6,
+      "variants": [],
+      "img": "img/soubras/chicken-nuggets.webp"
+     },
+     {
+      "name": "Chicken Tenders",
+      "desc": "5 pcs of crispy tenders served with honey mustard dip",
+      "price": 6.5,
+      "variants": [],
+      "img": "img/soubras/chicken-tenders.webp"
+     },
+     {
+      "name": "Halloumi Sticks",
+      "desc": "6 pcs of fried halloumi sticks + dip",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/halloumi-sticks.webp"
+     },
+     {
+      "name": "Cheddar Bricks",
+      "desc": "6 pcs of golden fried cheddar sticks + dip",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/cheddar-bricks.webp"
+     },
+     {
+      "name": "Mozzarella Sticks",
+      "desc": "6 pcs of mozzarella sticks + dip",
+      "price": 6.5,
+      "variants": [],
+      "img": "img/soubras/mozzarella-sticks.webp"
+     },
+     {
+      "name": "Onion Rings",
+      "desc": "10 pcs of onion rings + dip",
+      "price": 5.5,
+      "variants": [],
+      "img": "img/soubras/onion-rings.webp"
+     },
+     {
+      "name": "BBQ / Buffalo Wings",
+      "desc": "12 pcs of wings dipped in BBQ or Buffalo + dip",
+      "price": 6.5,
+      "variants": [],
+      "img": "img/soubras/wings.webp"
+     },
+     {
+      "name": "Fries Box + Dip",
+      "desc": "Fries in a box, with a dip",
+      "price": 3.5,
+      "variants": [],
+      "img": "img/soubras/fries-box.webp"
+     },
+     {
+      "name": "Fries Plate + 2 Dips",
+      "desc": "A plate of fries with 2 dips",
+      "price": 6,
+      "variants": [],
+      "img": "img/soubras/fries-plate.webp"
+     },
+     {
+      "name": "Cheesy Fries",
+      "desc": "Fries loaded with cheese",
+      "price": 8.5,
+      "variants": [],
+      "img": "img/soubras/cheesy-fries.webp"
+     },
+     {
+      "name": "Twister Fries + Dip",
+      "desc": "Twister fries with a dip",
+      "price": 7,
+      "variants": [],
+      "img": "img/soubras/twister-fries.webp"
+     }
+    ]
+   },
+   {
+    "name": "Big Soubra's Meal",
+    "items": [
+     {
+      "name": "Soubra's Duo",
+      "desc": "Big Soubra's Chicken & Big Soubra's Beef with fries, dip of your choice & soft drink",
+      "price": 15,
+      "variants": [],
+      "img": "img/soubras/soubras-duo.webp"
+     },
+     {
+      "name": "Big Soubra's Beef",
+      "desc": "2x premium beef patties, dijonnaise sauce, lettuce, diced onions, dill pickles & 2x cheddar slices with fries, dip of your choice & soft drink",
+      "price": 10,
+      "variants": [],
+      "img": "img/soubras/big-soubras-beef.webp"
+     },
+     {
+      "name": "Big Soubra's Chicken",
+      "desc": "2x fried chicken patties, mayo, lettuce & 2x cheddar slices with fries, dip of your choice & soft drink",
+      "price": 10,
+      "variants": [],
+      "img": "img/soubras/big-soubras-chicken.webp"
+     }
+    ]
+   },
+   {
+    "name": "Salads",
+    "items": [
+     {
+      "name": "Chicken Caesar Salad",
+      "desc": "Romaine lettuce, croutons, parmesan cheese, topped with grilled chicken, served with Caesar dressing",
+      "price": 8,
+      "variants": [],
+      "img": "img/soubras/caesar-salad.webp"
+     },
+     {
+      "name": "Tuna Rocca Salad",
+      "desc": "Rocca, iceberg, fresh mushrooms, corn, cucumber, olives, carrots, shredded mozzarella, fusilli pasta, topped with tuna, served with lemon mayo dressing",
+      "price": 9.5,
+      "variants": [],
+      "img": "img/soubras/tuna-rocca-salad.webp"
+     },
+     {
+      "name": "Chicken Avocado Salad",
+      "desc": "Iceberg, corn, fresca, shredded cheddar, tortilla chips, avocado, olives, Mexican grilled chicken, served with lemon mayo dressing",
+      "price": 10,
+      "variants": [],
+      "img": "img/soubras/chicken-avocado-salad.webp"
+     },
+     {
+      "name": "Penneto Salad",
+      "desc": "Rocca, fresh mushrooms, cherry tomatoes, parmesan cheese, pine nuts, penne pasta mixed with pesto sauce, topped with grilled chicken breast, served with citronette dressing",
+      "price": 9,
+      "variants": [],
+      "img": "img/soubras/penneto-salad.webp"
+     },
+     {
+      "name": "Kaniratcha Salad",
+      "desc": "Rocca, iceberg, radish, cucumber, carrot, mango, coriander, sushi rice, topped with crab sticks, fried shrimps and sriracha sauce, served with bang bang dressing",
+      "price": 12,
+      "variants": [],
+      "img": "img/soubras/kaniratcha-salad.webp"
+     }
+    ]
+   },
+   {
+    "name": "Shawarma",
+    "items": [
+     {
+      "name": "Chicken Shawarma Plate",
+      "desc": "Chicken shawarma on a plate",
+      "price": 15,
+      "variants": [],
+      "img": "img/soubras/chicken-shawarma-plate.webp"
+     },
+     {
+      "name": "Beef Shawarma Plate",
+      "desc": "250g of beef shawarma, served with fries, tahini sauce, debs el remmen, biwaz, pickles and grilled tomato",
+      "price": 15,
+      "variants": [],
+      "img": "img/soubras/beef-shawarma-plate.webp"
+     },
+     {
+      "name": "Beef Shawarma Meal",
+      "desc": "250g of beef shawarma, served with tahini, debs el remmen, biwaz, pickles and grilled tomato",
+      "price": 15,
+      "variants": [],
+      "img": "img/soubras/beef-shawarma-meal.webp"
+     },
+     {
+      "name": "Chicken Shawarma Meal",
+      "desc": "250g of chicken shawarma, served with fries, garlic, spicy garlic, pickles and coleslaw",
+      "price": 15,
+      "variants": [],
+      "img": "img/soubras/chicken-shawarma-meal.webp"
+     },
+     {
+      "name": "Chicken / Beef Shawarma 1kg",
+      "desc": "1kg of chicken or beef shawarma for the table",
+      "price": 45,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Chicken Shawarma",
+      "desc": "Chicken shawarma sandwich (starting price)",
+      "price": 4,
+      "variants": [],
+      "img": "img/soubras/chicken-shawarma.webp"
+     },
+     {
+      "name": "Beef Shawarma",
+      "desc": "Beef shawarma sandwich (starting price)",
+      "price": 4,
+      "variants": [],
+      "img": "img/soubras/beef-shawarma.webp"
+     },
+     {
+      "name": "Chicken Shawarma Markouk",
+      "desc": "Chicken shawarma rolled in markouk bread",
+      "price": 7,
+      "variants": [],
+      "img": "img/soubras/chicken-markouk.webp"
+     },
+     {
+      "name": "Beef Shawarma Markouk",
+      "desc": "Beef shawarma rolled in markouk bread",
+      "price": 7,
+      "variants": [],
+      "img": "img/soubras/beef-markouk.webp"
+     }
+    ]
+   },
+   {
+    "name": "Beef Burgers",
+    "items": [
+     {
+      "name": "Lebanese Burger",
+      "desc": "140g of premium beef patty, coleslaw, fries, pickles and ketchup",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/lebanese-burger.webp"
+     },
+     {
+      "name": "Soubra's Classic",
+      "desc": "140g of premium beef patty topped with cheddar slice, special mustard, dill pickles, iceberg, grilled onion, grilled tomato and cocktail sauce",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/soubras-classic.webp"
+     },
+     {
+      "name": "Pablo Beef",
+      "desc": "140g of premium beef patty, Soubra's sauce, iceberg, jalapeños, tomato, buttered pepper and onions, mixed cheese and tortilla chips",
+      "price": 9.5,
+      "variants": [],
+      "img": "img/soubras/pablo-beef.webp"
+     },
+     {
+      "name": "Sauron Eye",
+      "desc": "140g of premium beef patty topped with emmental cheese, homemade cherry jam, buttered pineapple and onions, crispy beef bacon and mayo",
+      "price": 8.5,
+      "variants": [],
+      "img": "img/soubras/sauron-eye.webp"
+     },
+     {
+      "name": "Mushroom Beef",
+      "desc": "140g of premium beef patty topped with 2 cheddar slices, Soubra's sauce and sautéed mushrooms",
+      "price": 9.5,
+      "variants": [],
+      "img": "img/soubras/mushroom-beef.webp"
+     },
+     {
+      "name": "Honeymozz Beef",
+      "desc": "140g of premium beef patty, cocktail sauce, iceberg, dill pickles, tomato, deep fried mozzarella patty and honey mustard",
+      "price": 10,
+      "variants": [],
+      "img": "img/soubras/honeymozz-beef.webp"
+     },
+     {
+      "name": "Franchise",
+      "desc": "140g of premium beef patty topped with emmental and cheddar slices, special mustard, iceberg, dill pickles, tomato, onion rings, crispy beef bacon and cocktail sauce",
+      "price": 9.5,
+      "variants": [],
+      "img": "img/soubras/franchise.webp"
+     },
+     {
+      "name": "24k",
+      "desc": "140g of premium beef patty, Soubra's sauce, iceberg, dill pickles, tomato, deep fried cheddar patty, crispy beef bacon and smoked BBQ sauce",
+      "price": 11,
+      "variants": [],
+      "img": "img/soubras/24k.webp"
+     }
+    ]
+   },
+   {
+    "name": "Grilled Chicken Burgers",
+    "items": [
+     {
+      "name": "Classic Grilled Chicken",
+      "desc": "Grilled chicken breast topped with cheddar slice, garlic mayo, iceberg, dill pickles and fresh mushrooms",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/classic-grilled-chicken.webp"
+     },
+     {
+      "name": "Caesar",
+      "desc": "Grilled chicken breast topped with emmental cheese, Caesar sauce, lettuce, fresh mushrooms and parmesan cheese",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/caesar-chicken.webp"
+     },
+     {
+      "name": "Pablo Chicken",
+      "desc": "Grilled chicken breast, Soubra's sauce, iceberg, jalapeños, tomato, buttered pepper and onions, mixed cheese and tortilla chips",
+      "price": 9,
+      "variants": [],
+      "img": "img/soubras/pablo-chicken.webp"
+     },
+     {
+      "name": "Honeymozz Chicken",
+      "desc": "Grilled chicken breast, cocktail sauce, iceberg, dill pickles, tomato, deep fried mozzarella patty and honey mustard sauce",
+      "price": 9.5,
+      "variants": [],
+      "img": "img/soubras/honeymozz-chicken.webp"
+     },
+     {
+      "name": "Mushroom Chicken",
+      "desc": "Grilled chicken breast topped with 2 emmental slices, Soubra's sauce and sautéed mushrooms",
+      "price": 9,
+      "variants": [],
+      "img": "img/soubras/mushroom-chicken.webp"
+     }
+    ]
+   },
+   {
+    "name": "Fried Chicken",
+    "items": [
+     {
+      "name": "Classic Fried Chicken",
+      "desc": "Golden fried chicken breast topped with cheddar slice, cocktail sauce, iceberg, dill pickles and tomato",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/classic-fried-chicken.webp"
+     },
+     {
+      "name": "Crunchy",
+      "desc": "Escalope breast topped with melted cheddar sauce, iceberg, dill pickles, tomato, avocado and smoked cocktail sauce",
+      "price": 8,
+      "variants": [],
+      "img": "img/soubras/crunchy.webp"
+     },
+     {
+      "name": "Old School",
+      "desc": "Golden fried chicken breast topped with emmental slice, Soubra's sauce, iceberg, corn, tomato, crispy beef bacon and smoked BBQ sauce",
+      "price": 8.5,
+      "variants": [],
+      "img": "img/soubras/old-school.webp"
+     },
+     {
+      "name": "Zeus",
+      "desc": "Golden fried chicken breast topped with emmental and cheddar slices, garlic mayo, rocca, dill pickles, tomato, turkey and cocktail sauce",
+      "price": 8,
+      "variants": [],
+      "img": "img/soubras/zeus.webp"
+     },
+     {
+      "name": "Honey Bunny",
+      "desc": "Golden fried chicken breast, cocktail sauce, iceberg, dill pickles, tomato, deep fried mozzarella patty and honey mustard",
+      "price": 9.5,
+      "variants": [],
+      "img": "img/soubras/honey-bunny.webp"
+     }
+    ]
+   },
+   {
+    "name": "Sandwiches",
+    "items": [
+     {
+      "name": "Tawouk Sandwich",
+      "desc": "Char-grilled tawouk, garlic, pickles & fries",
+      "price": 7,
+      "variants": [],
+      "img": "img/soubras/tawouk-sandwich.webp"
+     },
+     {
+      "name": "Chicken Sub",
+      "desc": "Chopped grilled chicken breast, mayo sauce, iceberg, pickles, corn, soy sauce and mozzarella cheese",
+      "price": 7,
+      "variants": [],
+      "img": "img/soubras/chicken-sub.webp"
+     },
+     {
+      "name": "Avocado Chicken",
+      "desc": "Chopped grilled chicken breast, avocado sauce, iceberg, pickles, corn, soy sauce, avocado slices and mozzarella cheese",
+      "price": 7.5,
+      "variants": [],
+      "img": "img/soubras/avocado-chicken.webp"
+     },
+     {
+      "name": "Fajita",
+      "desc": "Chopped grilled chicken breast, avocado sauce, sautéed mushrooms, onions and peppers, corn, soy sauce and mozzarella cheese",
+      "price": 8,
+      "variants": [],
+      "img": "img/soubras/fajita.webp"
+     },
+     {
+      "name": "Soubra's Steak",
+      "desc": "160g of sliced rib-eye steak topped with mixed cheese, Soubra's sauce, grilled onion and tomato",
+      "price": 9,
+      "variants": [],
+      "img": "img/soubras/soubras-steak.webp"
+     }
+    ]
+   },
+   {
+    "name": "Wraps",
+    "items": [
+     {
+      "name": "Tawouk Wrap",
+      "desc": "200g of char-grilled tawouk, mozzarella, turkey, garlic, pickles and fries",
+      "price": 8,
+      "variants": [],
+      "img": "img/soubras/tawouk-wrap.webp"
+     },
+     {
+      "name": "Crispy Chicken Wrapper",
+      "desc": "Chopped fried chicken breast topped with melted cheddar, BBQ or Buffalo sauce, iceberg and chips",
+      "price": 7,
+      "variants": [],
+      "img": "img/soubras/crispy-chicken-wrapper.webp"
+     },
+     {
+      "name": "Chicken Cheese",
+      "desc": "Charcoal-grilled chicken breast, garlic mayo, pickles, iceberg, tomato and mozzarella cheese",
+      "price": 7,
+      "variants": [],
+      "img": "img/soubras/chicken-cheese.webp"
+     },
+     {
+      "name": "Chicken Esco",
+      "desc": "Chopped escalope breast, Caesar sauce, lettuce, turkey, parmesan and mozzarella cheese",
+      "price": 8,
+      "variants": [],
+      "img": "img/soubras/chicken-esco.webp"
+     }
+    ]
+   },
+   {
+    "name": "Platters",
+    "items": [
+     {
+      "name": "Tawouk Platter",
+      "desc": "300g of char-grilled tawouk, garlic, pickles, coleslaw and fries",
+      "price": 15,
+      "variants": [],
+      "img": "img/soubras/tawouk-platter.webp"
+     },
+     {
+      "name": "Soubra's Majesty Steak",
+      "desc": "250g of MB2+ Australian black angus beef, side salad and fries, served with our signature steak sauce",
+      "price": 25,
+      "variants": [],
+      "img": "img/soubras/majesty-steak.webp"
+     },
+     {
+      "name": "Entrecôte Steak",
+      "desc": "250g of entrecôte steak, side salad and fries, served with our signature steak sauce",
+      "price": 20,
+      "variants": [],
+      "img": "img/soubras/entrecote.webp"
+     },
+     {
+      "name": "Fish and Chips",
+      "desc": "2 deep fried fish fillets, tartar sauce, fries and coleslaw",
+      "price": 13,
+      "variants": [],
+      "img": "img/soubras/fish-and-chips.webp"
+     },
+     {
+      "name": "Crispy Platter",
+      "desc": "6 pcs of golden crispy strips, fries + dip, pickles and coleslaw",
+      "price": 13,
+      "variants": [],
+      "img": "img/soubras/crispy-platter.webp"
+     },
+     {
+      "name": "Escalope Platter",
+      "desc": "2 escalope breasts topped with emmental and turkey slices, fries, garlic mayo, pickles and coleslaw",
+      "price": 15,
+      "variants": [],
+      "img": "img/soubras/escalope-platter.webp"
+     },
+     {
+      "name": "Grilled Chicken Platter",
+      "desc": "2 grilled chicken breasts, side salad and fries, served with mushroom sauce",
+      "price": 15,
+      "variants": [],
+      "img": "img/soubras/grilled-chicken-platter.webp"
+     }
+    ]
+   },
+   {
+    "name": "Kids Meal",
+    "items": [
+     {
+      "name": "Burger Kids' Meal",
+      "desc": "2 mini burgers (Lebanese beef and fried chicken), fries + dip and a juice",
+      "price": 8,
+      "variants": [],
+      "img": "img/soubras/burger-kids-meal.webp"
+     },
+     {
+      "name": "Crispy Kids' Meal",
+      "desc": "3 crispy chicken pieces, fries + dip and a juice",
+      "price": 7,
+      "variants": [],
+      "img": "img/soubras/crispy-kids-meal.webp"
+     },
+     {
+      "name": "Chicken Nuggets Kids' Meal",
+      "desc": "6 pcs of chicken nuggets, fries + dip and a juice",
+      "price": 7,
+      "variants": [],
+      "img": "img/soubras/nuggets-kids-meal.webp"
+     }
+    ]
+   },
+   {
+    "name": "Drinks",
+    "items": [
+     {
+      "name": "Juice",
+      "desc": "",
+      "price": 1,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Soft Drinks",
+      "desc": "Pepsi, Miranda or 7UP",
+      "price": 1.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Water",
+      "desc": "",
+      "price": 0.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Iced Tea",
+      "desc": "",
+      "price": 1.5,
+      "variants": [],
+      "img": null
+     },
+     {
+      "name": "Laban Ayran",
+      "desc": "",
+      "price": null,
+      "variants": [],
+      "img": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "kanaan-sweets",
+  "name": "Kanaan Sweets",
+  "cuisine": "Oriental sweets",
+  "tags": [
+   "desserts"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🍯",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "al-baba-sweets",
+  "name": "Al Baba Sweets",
+  "cuisine": "Oriental sweets",
+  "tags": [
+   "desserts",
+   "breakfast"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🧁",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "al-gondoline-sweets",
+  "name": "Al Gondoline Sweets",
+  "cuisine": "Oriental sweets",
+  "tags": [
+   "desserts"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🍰",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "groupy-reda-ramlawi-sweets",
+  "name": "Groupy Reda Ramlawi Sweets",
+  "cuisine": "Sweets",
+  "tags": [
+   "desserts"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🍬",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "helwayat-el-samra-el-momtaza",
+  "name": "Helwayat El Samra El Momtaza",
+  "cuisine": "Sweets",
+  "tags": [
+   "desserts"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🍮",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "chahine-seafood",
+  "name": "Chahine Seafood",
+  "cuisine": "Seafood",
+  "tags": [
+   "lunch",
+   "dinner"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🐟",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "farid-shawarma",
+  "name": "Farid Shawarma",
+  "cuisine": "Shawarma",
+  "tags": [
+   "lunch",
+   "dinner"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🌯",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "farid-sandwich",
+  "name": "Farid Sandwich",
+  "cuisine": "Sandwiches",
+  "tags": [
+   "breakfast",
+   "lunch"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🥪",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "hera-the-goddess",
+  "name": "Hera The Goddess",
+  "cuisine": "Resto bar",
+  "tags": [
+   "dinner",
+   "cocktails"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🍹",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "milk-concept-store",
+  "name": "Milk Concept Store",
+  "cuisine": "Coffee",
+  "tags": [
+   "breakfast",
+   "coffee",
+   "desserts"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🥛",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ },
+ {
+  "slug": "classic-pizza-joint",
+  "name": "Classic Pizza Joint",
+  "cuisine": "Pizza",
+  "tags": [
+   "lunch",
+   "dinner"
+  ],
+  "lat": null,
+  "lng": null,
+  "area": "Saida",
+  "phone": "",
+  "emoji": "🍕",
+  "color": "#334155",
+  "sections": [],
+  "no_menu": true
+ }
+]

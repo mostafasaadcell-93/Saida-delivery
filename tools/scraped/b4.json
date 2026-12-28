@@ -1,0 +1,18 @@
+[
+{"slug":"broasted-point","name":"Broasted Point","cuisine":"Broasted chicken · Mini sandwiches","tags":["lunch","dinner"],"area":"Hlaliyeh, Saida","phone":"78 920 976","lat":null,"lng":null,"hours":"From 9 AM","currency":"LBP","emoji":"🍗","color":"#C1121F","source":"alsariie.com/restaurant/broasted-point",
+"sections":[
+["Broasted chicken meals",[["Half Chicken Broasted (4 pcs)","",950000,"garlic & spicy garlic flavors, pickles"],["Whole Chicken Broasted (8 pcs)","",1800000],["Family Chicken Broasted (12 pcs)","",2650000]]],
+["Chicken fingers",[["Chicken Fingers Meal (4 pcs)","",780000,"with cocktail sauce"],["Chicken Fingers (6 pcs)","",1300000,"2 cocktail sauces"],["Family Box Chicken Fingers (12 pcs)","",2180000,"3 cocktail sauces"]]],
+["Mini sandwiches",[["Chicken Francisco","",300000,"creamy garlic sauce"],["Chicken Sub","",300000,"mayo, lettuce"],["Taouk","",300000,"fries, garlic"],["Boneless Chicken","",300000,"BP sauce"],["Chicken Caesar","",300000],["Chinese Sandwich","",300000,"garlic mayo"],["Chicken Zinger","",590000,"crunchy fried chicken, lettuce"]]],
+["Extras",[["Soft Drink","",100000],["French Fries","",150000]]]
+]},
+{"slug":"steak-house-saida","name":"Steak House","cuisine":"Steaks · Burgers · Sandwiches","tags":["lunch","dinner"],"area":"Abra, Saida (delivery kitchen)","phone":"71 089 790","lat":null,"lng":null,"hours":"1 PM – 1 AM daily","currency":"USD","emoji":"🥩","color":"#6A040F","source":"alsariie.com/restaurant/steak-house (prices updated Oct 2, 2026)",
+"sections":[
+["Burgers",[["Classic Chicken","",5,"150 g chicken breast, cheddar"],["Classic Beef","",6,"150 g beef patty, cheddar"],["Nashville","",6.5,"deep-fried hot chicken"],["Mozzarella Burger","",7.5],["Mushroom Burger","",7.5,"caramelized onions"],["Crispy Crunch","",7.5],["Royal Zinger","",7.5],["Steakhouse Burger","",8,"emmental"],["Mexican Burger","",8],["Double Smashed","",9,"2 premium beef patties, cheddar"]]],
+["Sandwiches",[["Add Combo (fries & soft drink)","",4],["Add Combo with Wedges","",5],["Chicken Sub","",5.5],["Chicken Fajita","",6.5],["Chicken Supreme","",7],["The Special Chicken","",7],["Chicken Mushroom","",7],["Chicken Caesar","",7],["The Steakhouse Sandwich","",7.5],["Steak Fajita","",7.5],["BBQ Steak","",7.5],["Mushroom Steak","",7.5],["Philly Cheese Steak","",8],["Texas Beef","",8]]],
+["Platters & steaks",[["Chicken Mushroom Plate","",13],["Rib Eye (~310 g)","",18],["Steak Fillet","",20],["New York Steak (~420 g)","",21],["Lamb Chops (~550 g)","",25],["Steak Fillet Limousine","",26],["Tomahawk (~800 g)","",27],["Mixed Platter (1 kg+)","",50]]],
+["Appetizers",[["French Fries","",3],["Potato Wedges","",4],["Mozzarella Sticks (5 pcs)","",5],["Jalapeño Bites (5 pcs)","",5],["Curly Fries","",5.5],["Chicken Caesar Salad","",7],["Fries Supreme","",8],["Chicken Wings (10 pcs)","",8]]],
+["Kids",[["Kids Meal (6 nuggets)","",5]]],
+["Drinks",[["Water","",0.4],["Soft Drink","",1.5],["Ice Tea","",1.75]]]
+]}
+]
