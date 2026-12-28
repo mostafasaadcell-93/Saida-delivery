@@ -243,3 +243,8 @@ html[lang=ar] body{line-height:1.55}
 [dir=rtl] .back svg{transform:scaleX(-1)}
 [dir=rtl] .toggle,[dir=rtl] .map,[dir=rtl] .leaflet-container,[dir=rtl] .phone-in,[dir=rtl] .qty{direction:ltr}
 [dir=rtl] .phone-in input,[dir=rtl] input[type=number],[dir=rtl] input[type=password]{text-align:right}
+
+.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:14px 0 18px}
+.portals button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:13px;color:var(--ink-2)}
+.portals button span{font-size:22px}
+.portals button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
