@@ -264,3 +264,7 @@ html[lang=ar] body{line-height:1.55}
 .intro-sub{color:#fff}
 .stat.hl,.otabs button.on,.toast,.rcard .tag.closed{background:var(--brand)}
 .stat.hl b,.otabs button.on{color:var(--gold-2)}
+
+/* photos that fail to load */
+img.broken{visibility:hidden}
+.pic.nopic,.simg.nopic{display:none}

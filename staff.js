@@ -512,7 +512,7 @@ async function importStarter(progress) {
   for (const [k, r] of seed.entries()) {
     if (have.has(r.slug)) continue;
     progress && progress(`Importing ${r.name}…`);
-    const cover = (r.sections.flatMap(s => s.items).find(i => i.img) || {}).img || null;
+    const cover = r.cover_img || (r.sections.flatMap(s => s.items).find(i => i.img) || {}).img || null;
     const { data: rest, error } = await sb.from('restaurants').insert({ slug: r.slug, name: r.name, cuisine: r.cuisine, tags: r.tags, lat: r.lat, lng: r.lng, area: r.area || '', phone: r.phone || '', emoji: r.emoji, color: r.color, cover_img: cover, hours: r.hours || '', currency_note: r.currency_note || '', no_menu: !!r.no_menu, sort: k, pin_approx: !!r.pin_approx, price_source: r.price_source || '' }).select().single();
     if (error) throw error;
     if (r.sections.length) {

@@ -14,7 +14,7 @@ R, SEC, IT = [], [], []
 rid = sid = iid = 0
 for k, r in enumerate(seed):
     rid += 1
-    cover = next((i['img'] for s in r['sections'] for i in s['items'] if i.get('img')), None)
+    cover = r.get('cover_img') or next((i['img'] for s in r['sections'] for i in s['items'] if i.get('img')), None)
     R.append(dict(id=rid, slug=r['slug'], name=r['name'],  cuisine=r['cuisine'], tags=r['tags'], lat=r['lat'], lng=r['lng'], area=r.get('area', ''), phone=r.get('phone', ''), emoji=r['emoji'], color=r['color'], cover_img=cover, hours=r.get('hours', ''), currency_note=r.get('currency_note', ''), no_menu=bool(r.get('no_menu')), pin_approx=bool(r.get('pin_approx')), price_source=r.get('price_source',''), prices_checked_at=None, is_open=True, is_active=True, featured=k == 0, sort=k))
     for si, s in enumerate(r['sections']):
         sid += 1; SEC.append(dict(id=sid, restaurant_id=rid, name=s['name'], note=s.get('note', ''), sort=si))
@@ -87,6 +87,7 @@ with sync_playwright() as p:
     ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm', lambda r, q: r.fulfill(status=200, content_type='application/javascript', body=open('/tmp/sbb/sb.mjs').read()))
     ctx.route('https://zmudkovwcohnqyxkfwuy.supabase.co/**', handle)
     ctx.route(re.compile(r'https://(fonts|cdnjs|.*tile).*'), lambda r, q: r.abort())
+    ctx.route('https://images.pexels.com/**', lambda r, q: r.fulfill(status=200, content_type='image/webp', body=open(APP + '/img/burgero/100.webp', 'rb').read()) if '1556698' not in r.request.url else r.abort())
     page = ctx.new_page()
     errs = []
     page.on('pageerror', lambda e: errs.append(str(e)))

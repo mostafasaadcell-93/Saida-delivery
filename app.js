@@ -21,7 +21,11 @@ export const initials = n => (n || '?').trim().split(/\s+/).map(w => w[0]).slice
 export const telLink = p => 'tel:' + String(p || '').replace(/[^\d+]/g, '');
 export const waLink = (p, text = '') => 'https://wa.me/' + String(p || '').replace(/\D/g, '').replace(/^0+/, '').replace(/^(?!961)/, '961') + (text ? '?text=' + encodeURIComponent(text) : '');
 export const mapsLink = (lat, lng, q) => lat != null ? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((q || '') + ' Saida Lebanon')}`;
-export const imgSrc = p => p ? (p.startsWith('http') ? p : p) : '';
+const PX = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb`;
+/* photo refs: a URL, a local path, or "px:<pexels id>" (optionally "px:A|px:B" = backup if A fails to load) */
+export const imgSrc = (p, w = 400) => { if (!p) return ''; p = String(p).split('|')[0].trim(); return p.startsWith('px:') ? `${PX(p.slice(3))}&w=${w}&dpr=2` : p; };
+export const imgTag = (p, w = 400, attrs = 'loading="lazy"') => { const fb = String(p || '').split('|')[1]; return `<img ${attrs} src="${esc(imgSrc(p, w))}"${fb ? ` data-fb="${esc(imgSrc(fb, w))}"` : ''} alt="">`; };
+document.addEventListener('error', e => { const t = e.target; if (!t || t.tagName !== 'IMG') return; if (t.dataset.fb) { const f = t.dataset.fb; delete t.dataset.fb; t.src = f; return; } t.classList.add('broken'); t.closest('.pic,.simg,.th')?.classList.add('nopic'); }, true);
 export const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('961')) d = d.slice(3); if (d.startsWith('0')) d = d.slice(1); return d; };
 const STATUS = { new: ['Placed', 'b-new'], taken: ['On the way', 'b-taken'], delivered: ['Delivered', 'b-delivered'], cancelled: ['Cancelled', 'b-cancelled'] };
 export const badge = s => `<span class="badge ${STATUS[s][1]}">${STATUS[s][0]}</span>`;
@@ -250,7 +254,7 @@ const greet = () => { const h = new Date().getHours(); return h < 11 ? ['Good mo
 function restCard(r) {
   const q = quoteLocal(r, S.address), fav = S.favs.has(r.id);
   return `<a class="rcard" href="#/r/${esc(r.slug)}">
-    <div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `<img class="ph" loading="lazy" src="${esc(imgSrc(r.cover_img))}" alt=""><div class="shade"></div>` : `<span>${esc(r.emoji)}</span>`}
+    <div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `${imgTag(r.cover_img, 640, 'class="ph" loading="lazy"')}<div class="shade"></div>` : `<span>${esc(r.emoji)}</span>`}
       ${!r.is_open ? '<span class="tag closed">Closed now</span>' : r.no_menu ? '<span class="tag">Order anything</span>' : r.featured ? '<span class="tag">⭐ Featured</span>' : ''}
       <button class="fav" data-fav="${r.id}" aria-label="Favourite">${icon.heart(fav)}</button></div>
     <div class="bd"><h3>${esc(r.name)}</h3>
@@ -277,7 +281,7 @@ function home() {
     let dishes = '';
     if (q && S.allItems) {
       const hits = S.allItems.filter(i => i.name.toLowerCase().includes(q) || (i.name_ar || '').includes(q)).slice(0, 30);
-      if (hits.length) dishes = `<div class="h2">Dishes</div>` + hits.map(i => { const r = S.restaurants.find(x => x.id === i.restaurant_id); return r ? `<a class="dish" href="#/r/${esc(r.slug)}?i=${i.id}"><div class="th">${i.img ? `<img loading="lazy" src="${esc(i.img)}" alt="">` : esc(r.emoji)}</div><div class="grow"><b>${esc(i.name)}</b><div class="small muted">${esc(r.name)}</div></div><b>${money(i.price)}</b></a>` : ''; }).join('');
+      if (hits.length) dishes = `<div class="h2">Dishes</div>` + hits.map(i => { const r = S.restaurants.find(x => x.id === i.restaurant_id); return r ? `<a class="dish" href="#/r/${esc(r.slug)}?i=${i.id}"><div class="th">${i.img ? `${imgTag(i.img, 300)}` : esc(r.emoji)}</div><div class="grow"><b>${esc(i.name)}</b><div class="small muted">${esc(r.name)}</div></div><b>${money(i.price)}</b></a>` : ''; }).join('');
     }
     $('#rlist').innerHTML = dishes + (rs.length ? `<div class="h2">${q ? 'Places' : S.meal === 'all' ? 'All places in Saida' : MEALS.find(m => m[0] === S.meal)[1] + ' spots'}</div>` + rs.map(restCard).join('') : (dishes ? '' : `<div class="empty"><div class="e">🔍</div>Nothing found. <br><a class="link" href="#/anything">Ask us to get it anyway</a></div>`));
     bindFavs($('#rlist'));
@@ -293,8 +297,8 @@ function home() {
       <div class="chips">${MEALS.map(([k, n, e]) => `<button class="chip ${S.meal === k ? 'on' : ''}" data-meal="${k}">${e} ${n}</button>`).join('')}</div>
       ${!st.accepting_orders ? '<div class="banner" style="background:var(--brand)">We are closed right now. You can still browse menus.</div>' : st.banner ? `<div class="banner" data-nt>${esc(st.banner)}</div>` : ''}
       <a class="butler" href="#/anything"><div class="ic">🛍️</div><div class="grow"><b>Order anything</b><div class="small muted">Any shop or restaurant in Saida. Tell us what you want, we buy it and bring it.</div></div></a>
-      ${favRs.length ? `<div class="h2">Your favourites</div><div class="hscroll">${favRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `<img loading="lazy" src="${esc(r.cover_img)}" alt="">` : esc(r.emoji)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
-      ${!S.q && S.meal === 'all' && mealRs.length ? `<div class="h2">Perfect for ${meal}</div><div class="hscroll">${mealRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `<img loading="lazy" src="${esc(r.cover_img)}" alt="">` : esc(r.emoji)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
+      ${favRs.length ? `<div class="h2">Your favourites</div><div class="hscroll">${favRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `${imgTag(r.cover_img, 300)}` : esc(r.emoji)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
+      ${!S.q && S.meal === 'all' && mealRs.length ? `<div class="h2">Perfect for ${meal}</div><div class="hscroll">${mealRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `${imgTag(r.cover_img, 300)}` : esc(r.emoji)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
       <div id="rlist"></div>
       ${S.restaurants.some(r => r.lat == null) ? '<p class="tiny muted">* estimated fee, the final fee shows at checkout</p>' : ''}
     </div>${cartBar()}${nav('home')}`;
@@ -353,7 +357,7 @@ async function getMenu(r) {
 async function restaurant(slug, openItem) {
   const r = S.restaurants.find(x => x.slug === decodeURIComponent(slug)); if (!r) return go('#/');
   const q = quoteLocal(r, S.address);
-  app().innerHTML = `<div class="hero" style="background:${esc(r.color)}33">${r.cover_img ? `<img src="${esc(r.cover_img)}" alt="">` : esc(r.emoji)}<div class="shade"></div>
+  app().innerHTML = `<div class="hero" style="background:${esc(r.color)}33">${r.cover_img ? `${imgTag(r.cover_img, 1000, 'fetchpriority="high"')}` : esc(r.emoji)}<div class="shade"></div>
       <div class="bar"><button class="back" onclick="history.length>1?history.back():location.hash='#/'">${icon.back}</button><button class="back" data-fav="${r.id}">${icon.heart(S.favs.has(r.id))}</button></div></div>
     <div class="rhead"><h1>${esc(r.name)}</h1><div class="meta" style="margin-top:6px"><span data-nt>${esc(r.cuisine)}</span>${r.area ? `<span data-nt>📍 ${esc(r.area)}</span>` : ''}</div>
       <div class="meta" style="margin-top:6px">${q.out ? '<span>Outside delivery zones</span>' : `<span>🛵 Delivery ${money(q.fee)}${q.est ? ' (estimate)' : ''} · Zone ${q.zone}</span><span>⏱ ${etaFor(q)}</span>`}</div>
@@ -368,7 +372,7 @@ async function restaurant(slug, openItem) {
       ${s.items.map(i => { const inCart = S.cart.rid === r.id ? S.cart.lines.filter(l => l.item_id === i.id).reduce((a, l) => a + l.qty, 0) : 0;
     return `<button class="item ${i.is_available ? '' : 'na'}" data-item="${i.id}"><div class="tx"><h4>${esc(i.name)}</h4>${i.name_ar ? `<div class="small muted" dir="rtl" style="text-align:left">${esc(i.name_ar)}</div>` : ''}<p>${esc(i.description)}</p>
         <div class="pr">${i.price == null ? '<span class="muted">Ask for price</span>' : (i.variants?.length ? 'from ' : '') + money(i.variants?.length ? Math.min(...i.variants.map(v => v[1])) : i.price)}${inCart ? ` <span class="incart">· ${inCart} in cart</span>` : ''}${!i.is_available ? ' <span class="muted small">· Not available</span>' : ''}</div></div>
-        ${i.img ? `<div class="pic"><img loading="lazy" src="${esc(i.img)}" alt=""><span class="add">+</span></div>` : '<span class="add solo">+</span>'}</button>`; }).join('')}</section>`).join('')}</div>`;
+        ${i.img ? `<div class="pic">${imgTag(i.img, 300)}<span class="add">+</span></div>` : '<span class="add solo">+</span>'}</button>`; }).join('')}</section>`).join('')}</div>`;
   const tabs = $$('[data-sec]');
   tabs.forEach(b => b.onclick = () => { const el = $('#sec-' + b.dataset.sec); window.scrollTo({ top: el.offsetTop - 56, behavior: 'smooth' }); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const id = e.target.id.slice(4); tabs.forEach(t => t.classList.toggle('on', t.dataset.sec === id)); const on = tabs.find(t => t.dataset.sec === id); on && on.scrollIntoView({ inline: 'center', block: 'nearest' }); } }), { rootMargin: '-45% 0px -50% 0px' });
@@ -380,7 +384,7 @@ async function restaurant(slug, openItem) {
 function itemSheet(r, it) {
   let qty = 1, variant = it.variants?.length ? it.variants[0][0] : '';
   const unit = () => it.variants?.length ? (it.variants.find(v => v[0] === variant) || it.variants[0])[1] : it.price;
-  sheet(`${it.img ? `<div class="simg"><img src="${esc(it.img)}" alt=""></div>` : ''}
+  sheet(`${it.img ? `<div class="simg">${imgTag(it.img, 900, '')}</div>` : ''}
     <h2 style="margin:0 0 4px">${esc(it.name)}</h2>${it.name_ar ? `<div class="muted" dir="rtl" style="text-align:left">${esc(it.name_ar)}</div>` : ''}
     <p class="muted" style="margin:6px 0 14px">${esc(it.description)}</p>
     ${it.variants?.length ? `<div class="small bold" style="margin-bottom:8px">Choose one</div>${it.variants.map(v => `<button class="opt ${v[0] === variant ? 'on' : ''}" data-v="${esc(v[0])}"><span>${esc(v[0])}</span><span>${money(v[1])}</span></button>`).join('')}` : ''}
