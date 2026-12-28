@@ -1,4 +1,5 @@
 // Merges tools/scraped/*.json into data/seed.json (keeps the original 18 places first).
+// After running this, run tools/assign_photos.js to give every dish and place its photo.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const LBP = 89500;
@@ -108,6 +109,41 @@ const NO_MENU = [
   ['Nabulsi Restaurant', 'Lebanese · Grills', ['lunch', 'dinner'], '🍢', 'Saida', ''],
   ['Zawat', 'Restaurant · Café', ['lunch', 'dinner'], '🍽️', 'Saida', ''],
   ['Al Capone', 'Fast food · Pizza', ['lunch', 'dinner'], '🍕', 'Saida', ''],
+  // added Dec 29 2026 (web: visitsaida, beirut.com, nogarlicnoonions, restaurantguru, evendo, the961, trip.com, annahar)
+  ['Sharaf Lokum Sweets', 'Lokum · Traditional sweets', ['desserts'], '🍬', 'Old souk', ''],
+  ['Nassab Sweets', 'Oriental sweets · Maacroun', ['desserts'], '🍯', 'Saida', ''],
+  ['Al Kassir Sweets', 'Oriental sweets', ['desserts'], '🍯', 'Saida', ''],
+  ['Al Jardali Knefeh', 'Knafeh · Sweets', ['breakfast', 'desserts'], '🧀', 'Saida', ''],
+  ['Zoheir Hankir Sahlab', 'Sahlab · Milk sweets', ['desserts'], '🥛', 'Behind Le Mall', ''],
+  ['Mohammed Bdih Sweets', 'Oriental sweets · Katayef', ['desserts'], '🥞', 'Old city', ''],
+  ['Al Bassat Sweets', 'Oriental sweets', ['desserts'], '🍯', 'Old city', ''],
+  ['Al Sanioura Sweets', 'Oriental sweets', ['desserts'], '🍯', 'Old city', ''],
+  ['Dimassi Sweets', 'Oriental sweets', ['desserts'], '🍯', 'Old city', ''],
+  ['Badih Sweets', 'Oriental sweets', ['desserts'], '🍯', 'Old city', ''],
+  ['Jouwaidi Sweets', 'Oriental sweets', ['desserts'], '🍯', 'Old city', ''],
+  ['Cakelits Dessert', 'Desserts · Cakes', ['desserts'], '🍰', 'Saida', '03 351 053'],
+  ['Bab Al Saray Café', 'Café · Traditional breakfast', ['breakfast', 'lunch'], '☕', 'Old city', ''],
+  ['Foul Al Zaeem', 'Foul · Hummus · Breakfast', ['breakfast'], '🫘', 'Saida', ''],
+  ['Furn Al Naddaf', 'Bakery · Manakish', ['breakfast'], '🫓', 'Wastani, Old Rail Road', ''],
+  ['Burger Experiment', 'Burgers', ['lunch', 'dinner'], '🍔', 'Wastani, Old Rail Road', ''],
+  ['Kalamanji', 'Pizza · Snacks', ['lunch', 'dinner'], '🍕', 'East Boulevard', ''],
+  ["Picasso's Pizza", 'Pizza', ['lunch', 'dinner'], '🍕', 'Saida', '07 724 096'],
+  ['Spudz & More', 'Baked potato · Snacks', ['lunch', 'dinner'], '🥔', 'Saida', '03 445 311'],
+  ['One Piece Diner', 'Burgers · Sandwiches · Salads', ['lunch', 'dinner'], '🍔', 'Saida', ''],
+  ['Super Bowl', 'Poke bowls', ['lunch', 'dinner'], '🥗', 'Saida', ''],
+  ['Al Nuaimi Mandi', 'Mandi · Rice & meat', ['lunch', 'dinner'], '🍚', 'Saida', ''],
+  ['SHARQY', 'Asian', ['lunch', 'dinner'], '🥢', 'Saida', ''],
+  ['AVO Restaurant & Rooftop', 'Restaurant · Café', ['breakfast', 'lunch', 'dinner'], '🥑', 'Saida', ''],
+  ['Don Lounge', 'Resto café', ['lunch', 'dinner'], '☕', 'Saida', ''],
+  ['Taracina', 'Restaurant · Café', ['lunch', 'dinner', 'desserts'], '🍽️', 'Saida-Jezzine Road', ''],
+  ['Ole Resto', 'Lebanese', ['lunch', 'dinner'], '🍽️', 'Saida', ''],
+  ['La Salle Resto', 'Restaurant · Café', ['lunch', 'dinner'], '🍽️', 'Saida', ''],
+  ['Pearl Restaurant', 'Seafood · Lebanese', ['lunch', 'dinner'], '🐟', 'Seaside', ''],
+  ['Ambrosia', 'Restaurant · Café', ['lunch', 'dinner'], '🍽️', 'Saida', '70 733 444'],
+  ["Green's", 'Café', ['breakfast', 'lunch'], '🌿', 'Saida', '81 688 522'],
+  ['Mixer Juice', 'Juices · Cocktails · Crêpes', ['breakfast', 'desserts'], '🍹', 'Saida', ''],
+  ['Multiverse Saida', 'Boardgame café · Coffee · Snacks', ['desserts'], '🎲', 'Oscars Mall', ''],
+  ['Starbucks Saida', 'Coffee', ['breakfast', 'desserts'], '☕', 'Saida', ''],
 ];
 const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 for (const [name, cuisine, tags, emoji, area, phone, lat, lng] of NO_MENU) {
@@ -121,6 +157,9 @@ for (const [name, cuisine, tags, emoji, area, phone, lat, lng] of NO_MENU) {
 // First matching rule wins; anchors come from places whose exact pins we have (Submarine = Hlaliyeh, Sushi Bento = Abra, ...).
 const AREA_PINS = [
   [/aalman|chouf/i, null],                                  // outside Saida: leave for the owner
+  [/wastani|old rail/i, [33.5590, 35.3790]],
+  [/east boulevard|saida-jezzine road/i, [33.5600, 35.3900]],
+  [/le mall|oscars mall/i, [33.5575, 35.3760]],
   [/rmaileh/i, [33.6025, 35.4075]],
   [/ghazieh/i, [33.5170, 35.3675]],
   [/majdelyoun/i, [33.5650, 35.4105]],

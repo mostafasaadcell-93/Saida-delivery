@@ -10,7 +10,9 @@ const h = s => { let x = 2166136261; for (const c of String(s).toLowerCase()) x 
 const ALIAS = { wine_spirits: null, beer: null, generic: null, sauce_side: null, grocery: null };
 const pick = (type, key) => { const pool = P[type]; if (!pool || !pool.length) return null; const i = h(key) % pool.length; const a = pool[i], b = pool[(i + 1) % pool.length]; return pool.length > 1 ? `px:${a}|px:${b}` : `px:${a}`; };
 const COVER = [
-  [/sushi|japan|poke/i, 'sushi_any'], [/asian|indian/i, 'curry_asian'], [/knafeh|oriental sweet|^sweets|kaak|baklaw/i, 'arabic_sweets'],
+  [/kaak/i, 'bakery'], [/poke bowl/i, 'salad'], [/mandi/i, 'rice_plate'], [/foul|hummus/i, 'mezza'], [/baked potato/i, 'fries'],
+  [/juice|smoothie|fruit cocktail/i, 'cocktail_fruit'],
+  [/sushi|japan|poke/i, 'sushi_any'], [/asian|indian/i, 'curry_asian'], [/knafeh|sweet|baklaw|lokum/i, 'arabic_sweets'],
   [/ice cream/i, 'icecream'], [/donut|cake|patis|dessert/i, 'cake'], [/waffle/i, 'waffle'], [/cr[eê]pe/i, 'crepe'],
   [/juice|smoothie|fruit cocktail/i, 'cocktail_fruit'], [/lounge|resto bar|cocktail/i, 'mocktail'], [/coffee|caf[eé]/i, 'coffee'],
   [/sea ?food|fish/i, 'seafood'], [/steak/i, 'steak'], [/pizza|ital/i, 'pizza'], [/burger|american/i, 'burger'],
