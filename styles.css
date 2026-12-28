@@ -268,3 +268,15 @@ html[lang=ar] body{line-height:1.55}
 /* photos that fail to load */
 img.broken{visibility:hidden}
 .pic.nopic,.simg.nopic{display:none}
+
+/* logged-out main view: Owner / Driver / Client */
+.rolecards{display:flex;flex-direction:column;gap:12px;width:100%}
+.rolecards button{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:20px;border:2px solid var(--line);background:#fff;text-align:start;box-shadow:0 4px 14px rgba(11,31,68,.06)}
+.rolecards button:active{border-color:var(--gold);background:var(--brand-soft)}
+.rolecards .ic{width:52px;height:52px;border-radius:16px;background:var(--brand);display:grid;place-items:center;font-size:26px;flex:none}
+.rolecards .tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.rolecards .tx b{font-size:17px;color:var(--ink)}
+.rolecards .tx small{color:var(--muted);font-size:13px}
+.rolecards .go{font-size:26px;color:var(--gold);line-height:1}
+.rolechip{display:inline-flex;align-items:center;gap:6px;margin:12px 0 14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--gold);background:var(--brand-soft);color:var(--brand-ink);font-weight:700;font-size:14px}
+.rolechip span{font-size:18px;line-height:1}

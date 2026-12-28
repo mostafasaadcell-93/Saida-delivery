@@ -28,10 +28,10 @@ const D = {
   'Phone number': 'رقم الهاتف', 'Password': 'كلمة السر', 'At least 6 characters': '6 أحرف على الأقل',
   'Create account': 'إنشاء الحساب', 'Forgot your password?': 'نسيت كلمة السر؟', 'Message us on WhatsApp': 'راسلنا عالواتساب',
   'Wrong phone number or password': 'رقم الهاتف أو كلمة السر غلط', 'Could not sign up': 'ما زبط التسجيل',
-  'Saida, Lebanon': 'صيدا، لبنان', 'Saida Express': 'صيدا إكسبرس', 'Customer': 'زبون', 'Owner': 'صاحب الشغل', 'Driver login': 'دخول الديليفري', 'Owner login': 'دخول صاحب الشغل', 'Owner first-time setup': 'تجهيز حساب صاحب الشغل', 'First-time setup': 'أول مرة',
+  'Saida, Lebanon': 'صيدا، لبنان', 'Saida Express': 'صيدا إكسبرس', 'Customer': 'زبون', 'Client': 'زبون', 'Who are you?': 'مين إنت؟', 'Change': 'غيّر', 'Orders, drivers, menus and money': 'الطلبات، الديليفري، المنيوهات والمصاري', 'Take orders and deliver them': 'خود الطلبات ووصّلها', 'Order food & anything in Saida': 'اطلب أكل وأي شي بصيدا', 'Owner': 'صاحب الشغل', 'Driver login': 'دخول الديليفري', 'Owner login': 'دخول صاحب الشغل', 'Owner first-time setup': 'تجهيز حساب صاحب الشغل', 'First-time setup': 'أول مرة',
   'Your account is created by the owner. Ask him for your phone and password.': 'حسابك بيعمله صاحب الشغل. اطلب منه الرقم وكلمة السر.',
   'Orders, drivers, menus and money.': 'الطلبات، الديليفري، المنيوهات والمصاري.', 'Use the owner phone number saved in the app settings.': 'استعمل رقم صاحب الشغل المحفوظ بالإعدادات.',
-  'This number is not the owner number saved in the app. Customers sign up in the Customer tab.': 'هالرقم مش رقم صاحب الشغل. الزباين بيسجّلوا من خانة "زبون".', 'Language': 'اللغة', 'Hi': 'مرحبا', 'Call the restaurant': 'اتّصل بالمطعم',
+  'This number is not the owner number saved in the app. Clients sign up under Client.': 'هالرقم مش رقم صاحب الشغل. الزباين بيسجّلوا من "زبون".', 'Language': 'اللغة', 'Hi': 'مرحبا', 'Call the restaurant': 'اتّصل بالمطعم',
   // nav
   'Home': 'البيت', 'Cart': 'السلة', 'Orders': 'الطلبات', 'Account': 'حسابي',
   // home
@@ -182,7 +182,7 @@ const P = [
   [/^First orders are limited to \$([\d.]+)\. After your first delivery the limit is gone$/, m => `أول طلب حدّه $${m[1]}. بعد أول توصيل بينشال الحد`],
   [/^You already have (\d+) orders on the way$/, m => `عندك ${m[1]} طلبات عالطريق`],
   [/^Sorry, this address is outside our delivery zones \(([\d.]+) km\)$/, m => `عذراً، هالعنوان خارج مناطق التوصيل (${m[1]} كم)`],
-  [/^This phone number is a (Customer|Driver|Owner) account, not an? (Customer|Driver|Owner) account\. Use the (?:Customer|Driver|Owner) login\.$/, m => { const n = { Customer: 'زبون', Driver: 'ديليفري', Owner: 'صاحب الشغل' }; return `هالرقم حساب ${n[m[1]]} مش ${n[m[2]]}. ادخل من خانة "${n[m[1]]}".`; }],
+  [/^This phone number is a (Customer|Client|Driver|Owner) account, not an? (Customer|Client|Driver|Owner) account\. Use the (?:Customer|Client|Driver|Owner) login\.$/, m => { const n = { Customer: 'زبون', Client: 'زبون', Driver: 'ديليفري', Owner: 'صاحب الشغل' }; return `هالرقم حساب ${n[m[1]]} مش ${n[m[2]]}. ادخل من خانة "${n[m[1]]}".`; }],
   [/^Cancelled: (.*)$/, m => `انلغى: ${m[1] === 'we could not reach you' ? 'ما قدرنا نوصلّك' : m[1]}`],
   [/^Cancelled by (client|us)$/, m => m[1] === 'client' ? 'انلغى من الزبون' : 'انلغى من عنّا'],
   [/^The order is cancelled and the client gets a strike\. After (\d+) strikes their account is put on hold automatically\.$/, m => `الطلب بينلغى والزبون بياخد إنذار. بعد ${m[1]} إنذارات حسابه بيتوقّف لحاله.`],

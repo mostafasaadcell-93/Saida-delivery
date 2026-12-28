@@ -206,10 +206,20 @@ function onboarding(i = 0) {
   const done = () => { localStorage.setItem('sd_onb', '1'); authView(); };
   bindLang(app()); $('#skip').onclick = done; $('#nx').onclick = () => i < ONB.length - 1 ? onboarding(i + 1) : done();
 }
-const PORTALS = { client: ['Customer', '🛍️'], driver: ['Driver', '🛵'], owner: ['Owner', '👑'] };
-const portalFromHash = () => { const m = location.hash.match(/^#\/login\/(client|driver|owner)/); if (m) localStorage.setItem('sd_portal', m[1]); return localStorage.getItem('sd_portal') || 'client'; };
+const PORTALS = { client: ['Client', '🛍️'], driver: ['Driver', '🛵'], owner: ['Owner', '👑'] };
+const portalFromHash = () => { const m = location.hash.match(/^#\/login\/(client|driver|owner)/); return m ? m[1] : null; };
+const ROLE_CARDS = [['owner', 'Owner', '👑', 'Orders, drivers, menus and money'], ['driver', 'Driver', '🛵', 'Take orders and deliver them'], ['client', 'Client', '🛍️', 'Order food & anything in Saida']];
+/* main view when logged out: pick who you are, then log in */
+function rolePicker() {
+  app().innerHTML = `<div class="auth"><div class="row" style="justify-content:flex-end;width:100%">${langSwitch()}</div><div class="logo">${LOGO}</div>
+    <h1>${esc(S.settings?.app_name || 'Saida Express')}</h1><p class="muted" style="margin:0 0 18px">Who are you?</p>
+    <div class="rolecards">${ROLE_CARDS.map(([k, l, ic, d]) => `<button data-role="${k}"><span class="ic">${ic}</span><span class="tx"><b>${l}</b><small>${d}</small></span><span class="go">›</span></button>`).join('')}</div></div>`;
+  bindLang(app());
+  $$('[data-role]').forEach(b => b.onclick = () => { history.replaceState(null, '', '#/login/' + b.dataset.role); authView('login'); });
+}
 function authView(mode = 'login') {
   const portal = portalFromHash();
+  if (!portal) return rolePicker();
   if (portal === 'client' && !localStorage.getItem('sd_onb')) return onboarding();
   if (portal === 'driver') mode = 'login';
   const head = portal === 'driver' ? ['Driver login', 'Your account is created by the owner. Ask him for your phone and password.']
@@ -217,7 +227,7 @@ function authView(mode = 'login') {
     : [mode === 'login' ? 'Welcome back' : 'Create your account', `${S.settings?.app_name || 'Saida Express'} · Saida, Lebanon`];
   const flash = sessionStorage.getItem('sd_auth_err'); sessionStorage.removeItem('sd_auth_err');
   app().innerHTML = `<div class="auth"><div class="row" style="justify-content:flex-end;width:100%">${langSwitch()}</div><div class="logo">${LOGO}</div>
-    <div class="portals">${Object.entries(PORTALS).map(([k, [l, ic]]) => `<button data-portal="${k}" class="${portal === k ? 'on' : ''}"><span>${ic}</span>${l}</button>`).join('')}</div>
+    <button class="rolechip" id="rback"><span>‹</span> ${PORTALS[portal][1]} <b>${PORTALS[portal][0]}</b> <small>· Change</small></button>
     <h1>${head[0]}</h1>
     <p class="muted" style="margin:0">${esc(head[1])}</p>
     ${portal === 'driver' ? '<div style="height:18px"></div>' : `<div class="tabs2"><button data-m="login" class="${mode === 'login' ? 'on' : ''}">Log in</button><button data-m="signup" class="${mode === 'signup' ? 'on' : ''}">${portal === 'owner' ? 'First-time setup' : 'Sign up'}</button></div>`}
@@ -230,12 +240,12 @@ function authView(mode = 'login') {
       ${mode === 'login' ? `<p class="small muted center">Forgot your password? <a class="link" href="${waLink(S.settings?.owner_whatsapp, 'Hi, I forgot my password')}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>` : ''}
     </form></div>`;
   bindLang(app()); $$('.tabs2 button').forEach(b => b.onclick = () => authView(b.dataset.m));
-  $$('[data-portal]').forEach(b => b.onclick = () => { localStorage.setItem('sd_portal', b.dataset.portal); history.replaceState(null, '', '#/login/' + b.dataset.portal); authView('login'); });
+  $('#rback').onclick = () => { history.replaceState(null, '', location.pathname + location.search); rolePicker(); };
   $('#af').onsubmit = async e => {
     e.preventDefault(); const f = new FormData(e.target), b = $('#ab'); b.disabled = true; $('#aerr').innerHTML = '';
     const digits = normPhone(f.get('phone')), password = f.get('password');
     try {
-      if (mode === 'signup' && portal === 'owner' && S.settings?.owner_whatsapp && digits !== normPhone(S.settings.owner_whatsapp)) throw new Error("This number is not the owner number saved in the app. Customers sign up in the Customer tab.");
+      if (mode === 'signup' && portal === 'owner' && S.settings?.owner_whatsapp && digits !== normPhone(S.settings.owner_whatsapp)) throw new Error("This number is not the owner number saved in the app. Clients sign up under Client.");
       sessionStorage.setItem('sd_want_role', portal);
       if (mode === 'signup') {
         const r = await fetch(C.SUPABASE_URL + '/functions/v1/account', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: C.SUPABASE_KEY }, body: JSON.stringify({ action: 'signup', name: f.get('name'), phone: digits, password }) });
@@ -622,10 +632,10 @@ async function afterLogin() {
   setRole(S.profile?.role || null);
   const want = sessionStorage.getItem('sd_want_role'); sessionStorage.removeItem('sd_want_role');
   if (want && S.profile && want !== S.profile.role) {
-    const [have] = PORTALS[S.profile.role] || ['Customer'], [asked] = PORTALS[want];
+    const [have] = PORTALS[S.profile.role] || ['Client'], [asked] = PORTALS[want];
     const art = w => w === 'Owner' ? 'an' : 'a';
     sessionStorage.setItem('sd_auth_err', `This phone number is ${art(have)} ${have} account, not ${art(asked)} ${asked} account. Use the ${have} login.`);
-    localStorage.setItem('sd_portal', S.profile.role); await sb.auth.signOut(); return;
+    history.replaceState(null, '', '#/login/' + S.profile.role); await sb.auth.signOut(); return;
   }
   if (!S.profile || !S.profile.is_active) { toast('This account is turned off. Contact us on WhatsApp.', true); await sb.auth.signOut(); return; }
   if (S.profile.role === 'client') { await Promise.all([loadRestaurants(), loadMine(), loadMyOrders()]); subscribeClient(); }
