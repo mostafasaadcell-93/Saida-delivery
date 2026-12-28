@@ -1,12 +1,12 @@
 {
-  "name": "Saida Delivery",
-  "short_name": "Saida Delivery",
+  "name": "Saida Express",
+  "short_name": "Saida Express",
   "description": "Food delivery in Saida",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FF5A1F",
-  "theme_color": "#FF5A1F",
+  "background_color": "#0B1F44",
+  "theme_color": "#0B1F44",
   "orientation": "portrait",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },

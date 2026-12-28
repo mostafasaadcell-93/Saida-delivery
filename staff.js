@@ -44,7 +44,7 @@ export async function render(h) {
 const isMobileLb = p => /^(3\d{6}|(70|71|76|78|79|81)\d{6})$/.test(normPhone(p));
 function orderText(o) {
   const lines = o.kind === 'custom' ? o.custom_text : o.items.map(i => `${i.qty}× ${i.name}${i.variant ? ` (${i.variant})` : ''}${i.note ? ` – ${i.note}` : ''}`).join('\n');
-  return `Hi ${o.restaurant_name}, pickup order for ${S.settings.app_name || 'Saida Delivery'} (#${o.code}):\n${lines}${o.kind === 'menu' ? `\nTotal on our app: ${money(o.original_subtotal ?? o.subtotal)}` : ''}\nDriver: ${o.driver_name || S.profile.full_name}. Coming to pick it up now 🛵`;
+  return `Hi ${o.restaurant_name}, pickup order for ${S.settings.app_name || 'Saida Express'} (#${o.code}):\n${lines}${o.kind === 'menu' ? `\nTotal on our app: ${money(o.original_subtotal ?? o.subtotal)}` : ''}\nDriver: ${o.driver_name || S.profile.full_name}. Coming to pick it up now 🛵`;
 }
 function restContact(o) {
   const r = o.restaurant_id && S.restaurants.find(x => x.id === o.restaurant_id);
@@ -148,7 +148,7 @@ async function driverDone() {
   const sum = (a, k) => a.reduce((s, o) => s + +o[k], 0);
   let due = null; try { const os = await unsettled(me()); due = { n: os.length, owes: os.reduce((s, o) => s + owesOf(o), 0), cut: os.reduce((s, o) => s + cutOf(o), 0) }; } catch (_) { }
   const { data: hs } = due ? await sb.from('settlements').select('*').eq('driver_id', me()).order('created_at', { ascending: false }).limit(5) : { data: [] };
-  $('#dd').innerHTML = `${due ? `<div class="card" style="background:var(--ink);color:#fff;margin-bottom:14px"><div class="small" style="opacity:.7">💵 Cash to hand to the owner</div><div style="font-size:30px;font-weight:800">${money(Math.max(0, due.owes))}</div>
+  $('#dd').innerHTML = `${due ? `<div class="card" style="background:var(--brand);color:#fff;margin-bottom:14px"><div class="small" style="opacity:.7">💵 Cash to hand to the owner</div><div style="font-size:30px;font-weight:800">${money(Math.max(0, due.owes))}</div>
       <div class="small" style="opacity:.8">${due.n ? `${due.n} order${due.n === 1 ? '' : 's'} since your last handover${due.cut ? ` · your share ${money(due.cut)} already taken out` : ''}` : 'All settled 🎉'}${due.owes < 0 ? ` · the owner owes you ${money(-due.owes)}` : ''}</div>
       ${hs?.length ? `<div class="small" style="opacity:.7;margin-top:8px">Last handover: ${money(hs[0].amount)} on ${dateTime(hs[0].created_at)}</div>` : ''}</div>` : ''}<div class="stats">
       <div class="stat hl"><span>Delivered today</span><b>${today.length}</b></div><div class="stat hl"><span>Delivery fees today</span><b>${money(sum(today, 'delivery_fee'))}</b></div>
@@ -388,7 +388,7 @@ async function ownerSettings() {
   $('#sv').onclick = async () => {
     const zs = $$('.zone-row', zl).map((r, i) => ({ zone: i + 1, max_km: +$('[data-k]', r).value, fee: +$('[data-f]', r).value })).sort((a, b) => a.max_km - b.max_km).map((z, i) => ({ ...z, zone: i + 1 }));
     if (!zs.length) return toast('Keep at least one zone', true);
-    const up = { accepting_orders: $('#acc').classList.contains('on'), zones: zs, road_factor: +$('#rf').value || 1.3, default_zone: Math.min(zs.length, Math.max(1, +$('#dz').value || 2)), service_fee: +$('#sf').value || 0, min_order: +$('#mo').value || 0, custom_order_fee: +$('#cf').value || 0, usd_lbp_rate: +$('#lr').value || 89500, points_per_reward: +$('#pp').value || 100, reward_value: +$('#rv').value || 0, app_name: $('#an').value.trim() || 'Saida Delivery', owner_whatsapp: $('#wa').value.trim(), banner: $('#bn').value.trim(), new_client_max_open: Math.max(1, +$('#ap1').value || 1), first_order_max: Math.max(5, +$('#ap2').value || 40), max_open_orders: Math.max(1, +$('#ap3').value || 3), max_orders_per_hour: Math.max(1, +$('#ap4').value || 4), auto_block_strikes: Math.max(1, +$('#ap5').value || 2) };
+    const up = { accepting_orders: $('#acc').classList.contains('on'), zones: zs, road_factor: +$('#rf').value || 1.3, default_zone: Math.min(zs.length, Math.max(1, +$('#dz').value || 2)), service_fee: +$('#sf').value || 0, min_order: +$('#mo').value || 0, custom_order_fee: +$('#cf').value || 0, usd_lbp_rate: +$('#lr').value || 89500, points_per_reward: +$('#pp').value || 100, reward_value: +$('#rv').value || 0, app_name: $('#an').value.trim() || 'Saida Express', owner_whatsapp: $('#wa').value.trim(), banner: $('#bn').value.trim(), new_client_max_open: Math.max(1, +$('#ap1').value || 1), first_order_max: Math.max(5, +$('#ap2').value || 40), max_open_orders: Math.max(1, +$('#ap3').value || 3), max_orders_per_hour: Math.max(1, +$('#ap4').value || 4), auto_block_strikes: Math.max(1, +$('#ap5').value || 2) };
     if (s.driver_cut_percent !== undefined) up.driver_cut_percent = Math.min(100, Math.max(0, +$('#dc').value || 0));
     const { error } = await sb.from('settings').update(up).eq('id', 1); if (error) return toast(errMsg(error), true);
     await loadSettings(); toast('Saved ✅'); ownerSettings();

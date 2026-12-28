@@ -1,4 +1,4 @@
-/* Saida Delivery: client app + shared core.
+/* Saida Express: client app + shared core.
    Roles: client (orders), driver (takes & delivers), owner (sees everything). Restaurants never touch the app. */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { initI18n, setRole, langSwitch, bindLang, locale } from './i18n.js';
@@ -33,7 +33,7 @@ export const icon = {
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>',
-  heart: f => `<svg viewBox="0 0 24 24" fill="${f ? '#FF5A1F' : 'none'}" stroke="${f ? '#FF5A1F' : '#16181D'}" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>`,
+  heart: f => `<svg viewBox="0 0 24 24" fill="${f ? '#D4AF37' : 'none'}" stroke="${f ? '#D4AF37' : '#16181D'}" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>`,
   bike: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M10 6h5v4h-5z"/></svg>',
   chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.5 2-2 4-2 7h3v11"/></svg>',
@@ -41,7 +41,7 @@ export const icon = {
   team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.8 5"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
 };
-const LOGO = '<svg viewBox="0 0 64 64"><circle cx="18" cy="46" r="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="48" cy="46" r="8" fill="none" stroke="#fff" stroke-width="5"/><path d="M18 46h16l8-18h8M30 20h14v10H30z" fill="none" stroke="#16181D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LOGO = '<svg viewBox="0 0 64 64"><circle cx="18" cy="46" r="8" fill="none" stroke="#D4AF37" stroke-width="5"/><circle cx="48" cy="46" r="8" fill="none" stroke="#D4AF37" stroke-width="5"/><path d="M18 46h16l8-18h8M30 20h14v10H30z" fill="none" stroke="#F2D27A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export function toast(msg, bad) {
   let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
@@ -122,7 +122,7 @@ const app = () => $('#app');
 async function loadSettings() {
   const { data } = await sb.from('settings').select('*').eq('id', 1).single();
   S.settings = data || {};
-  document.title = S.settings.app_name || 'Saida Delivery';
+  document.title = S.settings.app_name || 'Saida Express';
 }
 async function loadRestaurants() {
   const { data, error } = await sb.from('restaurants').select('*').order('featured', { ascending: false }).order('sort').order('name');
@@ -210,7 +210,7 @@ function authView(mode = 'login') {
   if (portal === 'driver') mode = 'login';
   const head = portal === 'driver' ? ['Driver login', 'Your account is created by the owner. Ask him for your phone and password.']
     : portal === 'owner' ? [mode === 'login' ? 'Owner login' : 'Owner first-time setup', mode === 'login' ? 'Orders, drivers, menus and money.' : 'Use the owner phone number saved in the app settings.']
-    : [mode === 'login' ? 'Welcome back' : 'Create your account', `${S.settings?.app_name || 'Saida Delivery'} · Saida, Lebanon`];
+    : [mode === 'login' ? 'Welcome back' : 'Create your account', `${S.settings?.app_name || 'Saida Express'} · Saida, Lebanon`];
   const flash = sessionStorage.getItem('sd_auth_err'); sessionStorage.removeItem('sd_auth_err');
   app().innerHTML = `<div class="auth"><div class="row" style="justify-content:flex-end;width:100%">${langSwitch()}</div><div class="logo">${LOGO}</div>
     <div class="portals">${Object.entries(PORTALS).map(([k, [l, ic]]) => `<button data-portal="${k}" class="${portal === k ? 'on' : ''}"><span>${ic}</span>${l}</button>`).join('')}</div>
@@ -291,7 +291,7 @@ function home() {
     </div>
     <div class="page">
       <div class="chips">${MEALS.map(([k, n, e]) => `<button class="chip ${S.meal === k ? 'on' : ''}" data-meal="${k}">${e} ${n}</button>`).join('')}</div>
-      ${!st.accepting_orders ? '<div class="banner" style="background:var(--ink)">We are closed right now. You can still browse menus.</div>' : st.banner ? `<div class="banner" data-nt>${esc(st.banner)}</div>` : ''}
+      ${!st.accepting_orders ? '<div class="banner" style="background:var(--brand)">We are closed right now. You can still browse menus.</div>' : st.banner ? `<div class="banner" data-nt>${esc(st.banner)}</div>` : ''}
       <a class="butler" href="#/anything"><div class="ic">🛍️</div><div class="grow"><b>Order anything</b><div class="small muted">Any shop or restaurant in Saida. Tell us what you want, we buy it and bring it.</div></div></a>
       ${favRs.length ? `<div class="h2">Your favourites</div><div class="hscroll">${favRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `<img loading="lazy" src="${esc(r.cover_img)}" alt="">` : esc(r.emoji)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
       ${!S.q && S.meal === 'all' && mealRs.length ? `<div class="h2">Perfect for ${meal}</div><div class="hscroll">${mealRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `<img loading="lazy" src="${esc(r.cover_img)}" alt="">` : esc(r.emoji)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
@@ -557,7 +557,7 @@ route(/^#\/me$/, () => {
   const p = S.profile, st = S.settings;
   app().innerHTML = `<div class="top"><h1 class="h1">Account</h1></div><div class="page stack">
     <div class="card row"><div class="ava" style="width:56px;height:56px;font-size:20px">${initials(p.full_name)}</div><div class="grow"><b style="font-size:17px">${esc(p.full_name)}</b><div class="muted small">${esc(p.phone)}</div></div><button class="link small" id="edit">Edit</button></div>
-    <div class="card" style="background:var(--ink);color:#fff"><div class="small" style="opacity:.7">Rewards</div><div style="font-size:28px;font-weight:800">⭐ ${p.points} points</div><div class="small" style="opacity:.8">${st.points_per_reward} points = ${money(st.reward_value)} off. You earn 1 point per $1 delivered.</div>
+    <div class="card" style="background:var(--brand);color:#fff"><div class="small" style="opacity:.7">Rewards</div><div style="font-size:28px;font-weight:800">⭐ ${p.points} points</div><div class="small" style="opacity:.8">${st.points_per_reward} points = ${money(st.reward_value)} off. You earn 1 point per $1 delivered.</div>
       <div style="height:8px;border-radius:8px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden"><div style="height:100%;width:${Math.min(100, p.points / st.points_per_reward * 100)}%;background:var(--brand)"></div></div></div>
     <div class="card row between"><b>Language</b>${langSwitch()}</div>
     <div class="h2" style="margin:8px 0 0">Saved addresses</div>
@@ -601,7 +601,7 @@ async function boot() {
   const introStart = Date.now();
   initI18n();
   try { await loadSettings(); } catch (_) { S.settings = {}; }
-  $('#introName').textContent = S.settings.app_name || 'Saida Delivery';
+  $('#introName').textContent = S.settings.app_name || 'Saida Express';
   const { data } = await sb.auth.getSession(); S.session = data.session;
   if (S.session) await afterLogin();
   setTimeout(() => { $('#intro').classList.add('out'); }, Math.max(0, 1500 - (Date.now() - introStart)));

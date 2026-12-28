@@ -28,7 +28,7 @@ const D = {
   'Phone number': 'رقم الهاتف', 'Password': 'كلمة السر', 'At least 6 characters': '6 أحرف على الأقل',
   'Create account': 'إنشاء الحساب', 'Forgot your password?': 'نسيت كلمة السر؟', 'Message us on WhatsApp': 'راسلنا عالواتساب',
   'Wrong phone number or password': 'رقم الهاتف أو كلمة السر غلط', 'Could not sign up': 'ما زبط التسجيل',
-  'Saida, Lebanon': 'صيدا، لبنان', 'Customer': 'زبون', 'Owner': 'صاحب الشغل', 'Driver login': 'دخول الديليفري', 'Owner login': 'دخول صاحب الشغل', 'Owner first-time setup': 'تجهيز حساب صاحب الشغل', 'First-time setup': 'أول مرة',
+  'Saida, Lebanon': 'صيدا، لبنان', 'Saida Express': 'صيدا إكسبرس', 'Customer': 'زبون', 'Owner': 'صاحب الشغل', 'Driver login': 'دخول الديليفري', 'Owner login': 'دخول صاحب الشغل', 'Owner first-time setup': 'تجهيز حساب صاحب الشغل', 'First-time setup': 'أول مرة',
   'Your account is created by the owner. Ask him for your phone and password.': 'حسابك بيعمله صاحب الشغل. اطلب منه الرقم وكلمة السر.',
   'Orders, drivers, menus and money.': 'الطلبات، الديليفري، المنيوهات والمصاري.', 'Use the owner phone number saved in the app settings.': 'استعمل رقم صاحب الشغل المحفوظ بالإعدادات.',
   'This number is not the owner number saved in the app. Customers sign up in the Customer tab.': 'هالرقم مش رقم صاحب الشغل. الزباين بيسجّلوا من خانة "زبون".', 'Language': 'اللغة', 'Hi': 'مرحبا', 'Call the restaurant': 'اتّصل بالمطعم',

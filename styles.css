@@ -1,5 +1,5 @@
 :root{
-  --brand:#FF5A1F; --brand-2:#FF8A3D; --brand-ink:#B83A0A; --brand-soft:#FFF1EA;
+  --brand:#0B1F44; --brand-2:#1E3A70; --brand-ink:#9A7414; --brand-soft:#FBF4E1; --gold:#D4AF37; --gold-2:#F2D27A;
   --ink:#16181D; --ink-2:#4A4F59; --ink-3:#8A909B; --line:#ECEDF0; --bg:#F6F6F8; --card:#fff;
   --ok:#14A44D; --ok-soft:#E7F7EE; --warn:#E8A100; --warn-soft:#FFF6DD; --bad:#E03131; --bad-soft:#FDECEC; --blue:#2563EB; --blue-soft:#EAF1FF;
   --r:18px; --r-sm:12px; --sh:0 6px 24px rgba(22,24,29,.07); --sh-2:0 14px 40px rgba(22,24,29,.16);
@@ -21,7 +21,7 @@ a{color:inherit;text-decoration:none}
 .ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- intro ---------- */
-#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 10%,#FF8A3D 0%,#FF5A1F 45%,#C9400E 100%);color:#fff;transition:opacity .5s,visibility .5s}
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 10%,#1E3A70 0%,#0B1F44 50%,#06122A 100%);color:var(--gold-2);transition:opacity .5s,visibility .5s}
 #intro.out{opacity:0;visibility:hidden}
 .intro-mark{display:grid;place-items:center;gap:14px;text-align:center}
 .intro-badge{width:112px;height:112px;border-radius:34px;background:#fff;display:grid;place-items:center;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
@@ -248,3 +248,19 @@ html[lang=ar] body{line-height:1.55}
 .portals button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:13px;color:var(--ink-2)}
 .portals button span{font-size:22px}
 .portals button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+
+/* ---------- Saida Express: navy + gold ---------- */
+.btn{background:var(--brand);color:var(--gold-2)}
+.btn.brand,.sectabs button.on,.cartbar,.chip.on{background:var(--brand);color:var(--gold-2)}
+.link,.nav button.on,.addr-chip svg,.item .add,.item .incart{color:var(--brand-ink)}
+.input:focus,.phone-in:focus-within,.opt.on,.portals button.on{border-color:var(--gold)}
+.spin{border-top-color:var(--gold)}
+.dots i.on,.tl.now .dot,.bars div.on{background:var(--gold)}
+.nav .pill{background:var(--gold);color:var(--brand)}
+.banner{color:var(--gold-2)}
+.auth .logo{background:var(--brand);box-shadow:0 0 0 3px var(--gold-2)}
+.intro-badge{box-shadow:0 0 0 4px var(--gold),0 20px 60px rgba(0,0,0,.35)}
+.intro-name{color:var(--gold-2)}
+.intro-sub{color:#fff}
+.stat.hl,.otabs button.on,.toast,.rcard .tag.closed{background:var(--brand)}
+.stat.hl b,.otabs button.on{color:var(--gold-2)}
