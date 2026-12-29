@@ -1,5 +1,5 @@
 /* Driver board + owner dashboard. Loaded only for staff accounts. */
-import { langSwitch, bindLang, normPhone, sb, S, $, $$, esc, money, fmtLbp, ago, clock, dateTime, initials, telLink, waLink, mapsLink, toast, errMsg, sheet, confirmSheet, ding, notify, pinMap, myLocation, badge, icon, go, loadSettings, loadRestaurants, installHelp } from './app.js';
+import { langSwitch, bindLang, normPhone, sb, S, $, $$, esc, money, fmtLbp, ago, clock, dateTime, initials, telLink, waLink, mapsLink, toast, errMsg, sheet, confirmSheet, ding, notify, pinMap, myLocation, badge, icon, go, loadSettings, loadRestaurants, installHelp, imgSrc } from './app.js';
 
 const C = window.APP_CONFIG;
 const T = { orders: [], channel: null, booted: false, sound: localStorage.getItem('sd_sound') !== '0', menusOpen: {} };
@@ -431,7 +431,7 @@ async function menuEditor(id) {
       <div class="grid2"><div class="field"><label>Area</label><input class="input" id="ra" value="${esc(r.area)}"></div><div class="field"><label>Phone</label><input class="input" id="rp" value="${esc(r.phone)}"></div></div>
       <div class="field"><label>Hours</label><input class="input" id="rh" value="${esc(r.hours)}" placeholder="12 PM – 12 AM"></div>
       <div class="grid2"><div class="field"><label>Emoji</label><input class="input" id="re" value="${esc(r.emoji)}"></div><div class="field"><label>Colour</label><input class="input" type="color" id="rk" value="${esc(r.color)}" style="height:48px;padding:4px"></div></div>
-      <div class="field"><label>Cover photo URL</label><input class="input" id="ri" value="${esc(r.cover_img || '')}" placeholder="https://… or img/…"></div>
+      ${photoField('ri', r.cover_img, 'Cover photo')}
       <div class="field"><label>Pickup location ${r.lat == null ? '<span style="color:var(--bad)">(not set: delivery fee uses the default zone)</span>' : r.pin_approx ? '<span style="color:#B86E00">(approximate, placed from the area name. Drag it to the exact spot and save)</span>' : ''}</label><div class="map" id="rmap"></div><div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn line sm" id="here">📡 I'm at the restaurant, use my location</button>${r.pin_approx ? '<button class="btn line sm" id="pinok">✅ Pin is right</button>' : ''}</div></div>
       <button class="btn brand block" id="rs">Save details</button></div>
     ${r.no_menu ? '' : `<div class="card stack" style="gap:8px"><div class="row between"><b>Prices</b>${r.prices_checked_at ? `<span class="small" style="color:var(--ok)">✅ checked ${new Date(r.prices_checked_at).toLocaleDateString('en-GB')}</span>` : '<span class="small" style="color:#B86E00">💲 not checked yet</span>'}</div>
@@ -465,6 +465,7 @@ async function menuEditor(id) {
   }));
   $$('[data-t]').forEach(b => b.onclick = async () => { const on = !b.classList.contains('on'); const { error } = await sb.from('restaurants').update({ [b.dataset.t]: on }).eq('id', id); if (error) return toast(errMsg(error), true); b.classList.toggle('on', on); });
   $$('[data-tag]').forEach(b => b.onclick = () => b.classList.toggle('on'));
+  bindPhotos(app(), 'covers');
   $('#rs').onclick = async () => { const p = pm.get(); const up = { name: $('#rn').value.trim(), cuisine: $('#rc').value.trim(), area: $('#ra').value.trim(), phone: $('#rp').value.trim(), hours: $('#rh').value.trim(), emoji: $('#re').value.trim() || '🍽️', color: $('#rk').value, cover_img: $('#ri').value.trim() || null, tags: $$('[data-tag].on').map(b => b.dataset.tag), lat: p.lat, lng: p.lng, pin_approx: !!r.pin_approx && Math.abs(p.lat - r.lat) < 2e-5 && Math.abs(p.lng - r.lng) < 2e-5 };
     const { error } = await sb.from('restaurants').update(up).eq('id', id); if (error) return toast(errMsg(error), true); toast('Saved ✅'); };
   const reload = () => menuEditor(id);
@@ -473,10 +474,12 @@ async function menuEditor(id) {
   $$('[data-es]').forEach(b => b.onclick = async () => { const s = secs.find(x => x.id === +b.dataset.es); const name = prompt('Section name (leave empty to delete the section and its items)', s.name); if (name === null) return; if (name === '') { if (await confirmSheet('Delete section?', 'All its items will be deleted too.', 'Delete', true)) await sb.from('menu_sections').delete().eq('id', s.id); } else await sb.from('menu_sections').update({ name }).eq('id', s.id); reload(); });
   const itemForm = (it, secId) => sheet(`<h3 style="margin:0 0 12px">${it ? 'Edit item' : 'New item'}</h3><div class="stack">
       <input class="input" id="in" placeholder="Name" value="${esc(it?.name || '')}"><textarea class="input" id="id" placeholder="Description" style="min-height:60px">${esc(it?.description || '')}</textarea>
-      <div class="grid2"><div class="field"><label>Price $</label><input class="input" type="number" step="0.25" id="ip" value="${it?.price ?? ''}"></div><div class="field"><label>Photo URL</label><input class="input" id="ii" value="${esc(it?.img || '')}"></div></div>
+      <div class="field"><label>Price $</label><input class="input" type="number" step="0.25" id="ip" value="${it?.price ?? ''}"></div>
+      ${photoField('ii', it?.img, 'Dish photo')}
       <div class="field"><label>Options (one per line: Name = price)</label><textarea class="input" id="iv" placeholder="Small = 5\nLarge = 7" style="min-height:60px">${esc((it?.variants || []).map(v => v[0] + ' = ' + v[1]).join('\n'))}</textarea></div>
       <div class="row between"><b>Available</b><button class="toggle ${it?.is_available === false ? '' : 'on'}" id="ia"></button></div>
       <button class="btn brand block" id="isv">Save</button>${it ? '<button class="btn line block" id="idl" style="color:var(--bad)">Delete item</button>' : ''}</div>`, (el, close) => {
+    bindPhotos(el, 'dishes');
     $('#ia', el).onclick = e => e.currentTarget.classList.toggle('on');
     $('#isv', el).onclick = async () => {
       const variants = $('#iv', el).value.split('\n').map(l => l.split('=')).filter(x => x.length === 2 && x[0].trim()).map(([a, b]) => [a.trim(), +b]);
@@ -525,4 +528,35 @@ async function importStarter(progress) {
     n++;
   }
   await loadRestaurants(); return n;
+}
+
+/* ---------- real photos: owner uploads from the phone (camera or gallery) to Supabase Storage ---------- */
+const photoField = (key, val, label) => `<div class="field"><label>${label}</label><div class="photo-up" data-pu>
+  <div class="pv">${val ? `<img src="${esc(imgSrc(val, 300))}" alt="">` : '<span>📷</span>'}</div>
+  <div class="grow stack" style="gap:6px"><button type="button" class="btn line sm" data-pick>📷 Upload photo</button><input type="file" accept="image/*" hidden>
+  <input class="input" id="${key}" value="${esc(val || '')}" placeholder="or paste a photo link"></div></div></div>`;
+const shrinkImage = file => new Promise((res, rej) => {
+  const u = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error('Could not read this photo')), 'image/jpeg', 0.86); };
+  im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('Could not read this photo. Try a JPG or PNG.')); };
+  im.src = u;
+});
+function bindPhotos(root, folder) {
+  $$('[data-pu]', root).forEach(box => {
+    const file = $('input[type=file]', box), txt = $('input.input', box), pv = $('.pv', box), btn = $('[data-pick]', box);
+    const show = () => { const v = txt.value.trim(); pv.innerHTML = v ? `<img src="${esc(imgSrc(v, 300))}" alt="">` : '<span>📷</span>'; };
+    btn.onclick = () => file.click(); txt.oninput = show;
+    file.onchange = async () => {
+      const f = file.files[0]; if (!f) return; btn.disabled = true; btn.textContent = 'Uploading…';
+      try {
+        const blob = await shrinkImage(f), path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+        const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+        if (error) throw error;
+        txt.value = sb.storage.from('photos').getPublicUrl(path).data.publicUrl; show(); toast('Photo uploaded. Tap Save.');
+      } catch (e) { toast(errMsg(e), true); }
+      btn.disabled = false; btn.textContent = '📷 Upload photo'; file.value = '';
+    };
+  });
 }
