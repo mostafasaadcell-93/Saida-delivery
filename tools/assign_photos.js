@@ -45,7 +45,7 @@ for (const r of d) {
     if (it.img === 'img/burgero/100.webp') it.img = null; // a customer portrait on Burgero's menu, not the dish
     const own = (it.img && /^img\//.test(it.img) && it.img) || (REAL_ITEM[r.slug] && REAL_ITEM[r.slug](it, s)) || null;
     if (own) { it.img = own; real++; withImg++; firstReal ||= own; stats.real = (stats.real || 0) + 1; continue; }
-    let t = classify(it, s, r); if (t in ALIAS) t = ALIAS[t];
+    let t = /goth grill/i.test(it.name) ? 'burger' : classify(it, s, r); if (t in ALIAS) t = ALIAS[t];
     const img = t ? pick(t, it.name) : null;
     it.img = img; if (img) withImg++;
     stats[t || 'none'] = (stats[t || 'none'] || 0) + 1;
