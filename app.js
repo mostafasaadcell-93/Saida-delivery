@@ -23,9 +23,15 @@ export const waLink = (p, text = '') => 'https://wa.me/' + String(p || '').repla
 export const mapsLink = (lat, lng, q) => lat != null ? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((q || '') + ' Saida Lebanon')}`;
 const PX = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb`;
 /* photo refs: a URL, a local path, or "px:<pexels id>" (optionally "px:A|px:B" = backup if A fails to load) */
-export const imgSrc = (p, w = 400) => { if (!p) return ''; p = String(p).split('|')[0].trim(); return p.startsWith('px:') ? `${PX(p.slice(3))}&w=${w}&dpr=2` : p; };
+export const imgSrc = (p, w = 400) => { if (!p) return ''; p = String(p).split('|')[0].trim().replace(/^logo:/, ''); return p.startsWith('px:') ? `${PX(p.slice(3))}&w=${w}&dpr=2` : p; };
 export const imgTag = (p, w = 400, attrs = 'loading="lazy"') => { const fb = String(p || '').split('|')[1]; return `<img ${attrs} src="${esc(imgSrc(p, w))}"${fb ? ` data-fb="${esc(imgSrc(fb, w))}"` : ''} alt="">`; };
-document.addEventListener('error', e => { const t = e.target; if (!t || t.tagName !== 'IMG') return; if (t.dataset.fb) { const f = t.dataset.fb; delete t.dataset.fb; t.src = f; return; } t.classList.add('broken'); t.closest('.pic,.simg,.th')?.classList.add('nopic'); }, true);
+/* restaurant background: "logo:<image>#<panel colour>|<backup photo>" shows the logo whole on a colour panel; anything else is a photo with the name as a sign */
+export const coverHtml = (r, w, attrs = 'loading="lazy"', sign = true) => {
+  const c = String(r.cover_img || ''), isLogo = c.startsWith('logo:'), bg = (c.split('|')[0].match(/#([0-9a-f]{3,8})$/i) || [])[1];
+  if (!c) return sign ? `<div class="nolg solid" style="background:${esc(r.color)}"><div class="sign" data-nt>${esc(r.name)}</div></div>` : esc(r.emoji);
+  return `<div class="${isLogo ? 'lg' : 'nolg'}"${isLogo ? ` style="background:#${bg || 'fff'}"` : ''}>${imgTag(c, w, attrs)}${sign ? `<div class="sign" data-nt>${esc(r.name)}</div>` : ''}</div>`;
+};
+document.addEventListener('error', e => { const t = e.target; if (!t || t.tagName !== 'IMG') return; if (t.dataset.fb) { const f = t.dataset.fb; delete t.dataset.fb; t.closest('.lg')?.classList.replace('lg', 'nolg'); t.src = f; return; } t.classList.add('broken'); t.closest('.pic,.simg,.th')?.classList.add('nopic'); }, true);
 export const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('961')) d = d.slice(3); if (d.startsWith('0')) d = d.slice(1); return d; };
 const STATUS = { new: ['Placed', 'b-new'], taken: ['On the way', 'b-taken'], delivered: ['Delivered', 'b-delivered'], cancelled: ['Cancelled', 'b-cancelled'] };
 export const badge = s => `<span class="badge ${STATUS[s][1]}">${STATUS[s][0]}</span>`;
@@ -129,7 +135,9 @@ async function loadSettings() {
   document.title = S.settings.app_name || 'Saida Express';
 }
 async function loadRestaurants() {
-  const { data, error } = await sb.from('restaurants').select('*').order('featured', { ascending: false }).order('sort').order('name');
+  // clients never download restaurant phone numbers; drivers and the owner do
+  const cols = S.profile?.role === 'client' || !S.profile ? 'id,slug,name,cuisine,tags,lat,lng,area,emoji,color,cover_img,hours,currency_note,no_menu,is_open,is_active,featured,sort,pin_approx' : '*';
+  const { data, error } = await sb.from('restaurants').select(cols).order('featured', { ascending: false }).order('sort').order('name');
   if (error) throw error; S.restaurants = data || [];
 }
 async function loadProfile() {
@@ -264,7 +272,7 @@ const greet = () => { const h = new Date().getHours(); return h < 11 ? ['Good mo
 function restCard(r) {
   const q = quoteLocal(r, S.address), fav = S.favs.has(r.id);
   return `<a class="rcard" href="#/r/${esc(r.slug)}">
-    <div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `${imgTag(r.cover_img, 640, 'class="ph" loading="lazy"')}<div class="shade"></div>` : `<span>${esc(r.emoji)}</span>`}
+    <div class="cv" style="background:${esc(r.color)}22">${coverHtml(r, 640)}
       ${!r.is_open ? '<span class="tag closed">Closed now</span>' : r.no_menu ? '<span class="tag">Order anything</span>' : r.featured ? '<span class="tag">⭐ Featured</span>' : ''}
       <button class="fav" data-fav="${r.id}" aria-label="Favourite">${icon.heart(fav)}</button></div>
     <div class="bd"><h3>${esc(r.name)}</h3>
@@ -307,8 +315,8 @@ function home() {
       <div class="chips">${MEALS.map(([k, n, e]) => `<button class="chip ${S.meal === k ? 'on' : ''}" data-meal="${k}">${e} ${n}</button>`).join('')}</div>
       ${!st.accepting_orders ? '<div class="banner" style="background:var(--brand)">We are closed right now. You can still browse menus.</div>' : st.banner ? `<div class="banner" data-nt>${esc(st.banner)}</div>` : ''}
       <a class="butler" href="#/anything"><div class="ic">🛍️</div><div class="grow"><b>Order anything</b><div class="small muted">Any shop or restaurant in Saida. Tell us what you want, we buy it and bring it.</div></div></a>
-      ${favRs.length ? `<div class="h2">Your favourites</div><div class="hscroll">${favRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `${imgTag(r.cover_img, 300)}` : esc(r.emoji)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
-      ${!S.q && S.meal === 'all' && mealRs.length ? `<div class="h2">Perfect for ${meal}</div><div class="hscroll">${mealRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${r.cover_img ? `${imgTag(r.cover_img, 300)}` : esc(r.emoji)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
+      ${favRs.length ? `<div class="h2">Your favourites</div><div class="hscroll">${favRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${coverHtml(r, 300)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
+      ${!S.q && S.meal === 'all' && mealRs.length ? `<div class="h2">Perfect for ${meal}</div><div class="hscroll">${mealRs.map(r => `<a class="mini" href="#/r/${esc(r.slug)}"><div class="cv" style="background:${esc(r.color)}22">${coverHtml(r, 300)}</div><b class="ellipsis">${esc(r.name)}</b></a>`).join('')}</div>` : ''}
       <div id="rlist"></div>
       ${S.restaurants.some(r => r.lat == null) ? '<p class="tiny muted">* estimated fee, the final fee shows at checkout</p>' : ''}
     </div>${cartBar()}${nav('home')}`;
@@ -367,7 +375,7 @@ async function getMenu(r) {
 async function restaurant(slug, openItem) {
   const r = S.restaurants.find(x => x.slug === decodeURIComponent(slug)); if (!r) return go('#/');
   const q = quoteLocal(r, S.address);
-  app().innerHTML = `<div class="hero" style="background:${esc(r.color)}33">${r.cover_img ? `${imgTag(r.cover_img, 1000, 'fetchpriority="high"')}` : esc(r.emoji)}<div class="shade"></div>
+  app().innerHTML = `<div class="hero" style="background:${esc(r.color)}33">${coverHtml(r, 1000, 'fetchpriority="high"')}
       <div class="bar"><button class="back" onclick="history.length>1?history.back():location.hash='#/'">${icon.back}</button><button class="back" data-fav="${r.id}">${icon.heart(S.favs.has(r.id))}</button></div></div>
     <div class="rhead"><h1>${esc(r.name)}</h1><div class="meta" style="margin-top:6px"><span data-nt>${esc(r.cuisine)}</span>${r.area ? `<span data-nt>📍 ${esc(r.area)}</span>` : ''}</div>
       <div class="meta" style="margin-top:6px">${q.out ? '<span>Outside delivery zones</span>' : `<span>🛵 Delivery ${money(q.fee)}${q.est ? ' (estimate)' : ''} · Zone ${q.zone}</span><span>⏱ ${etaFor(q)}</span>`}</div>

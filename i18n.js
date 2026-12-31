@@ -99,6 +99,7 @@ const D = {
   'An item in your cart is no longer available': 'في غرض بسلتك ما عاد متوفّر', 'Your cart is empty': 'سلتك فاضية',
   'Promo code not valid': 'كود الحسم مش صالح', 'This order can no longer be cancelled': 'ما عاد فيك تلغي هالطلب',
   // driver
+  'Places': 'المطاعم', 'Restaurant numbers': 'أرقام المطاعم', 'Tap a green number to open WhatsApp': 'كبوس على الرقم الأخضر ليفتح واتساب', 'Search a restaurant': 'فتّش على مطعم', 'No number yet': 'ما في رقم بعد', 'Nothing found': 'ما لقينا شي',
   'New': 'جديد', 'Earnings': 'الأرباح', 'Me': 'أنا', 'New orders': 'طلبات جديدة', 'Sound on': 'الصوت شغّال', 'Sound off': 'الصوت مطفي',
   'No new orders right now': 'ما في طلبات جديدة هلّق', 'You have no active orders': 'ما عندك طلبات شغّالة',
   'Keep the app open. New orders ring and appear here instantly.': 'خلّي التطبيق مفتوح. الطلبات الجديدة بترنّ وبتبيّن هون فوراً.',

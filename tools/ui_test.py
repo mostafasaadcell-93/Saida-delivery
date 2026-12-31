@@ -87,7 +87,7 @@ with sync_playwright() as p:
     ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm', lambda r, q: r.fulfill(status=200, content_type='application/javascript', body=open('/tmp/sbb/sb.mjs').read()))
     ctx.route('https://zmudkovwcohnqyxkfwuy.supabase.co/**', handle)
     ctx.route(re.compile(r'https://(fonts|cdnjs|.*tile).*'), lambda r, q: r.abort())
-    ctx.route('https://images.pexels.com/**', lambda r, q: r.fulfill(status=200, content_type='image/webp', body=open(APP + '/img/burgero/100.webp', 'rb').read()) if '1556698' not in r.request.url else r.abort())
+    ctx.route('https://images.pexels.com/**', lambda r, q: r.fulfill(status=200, content_type='image/webp', body=open(APP + '/img/burgero/11.webp', 'rb').read()) if '1556698' not in r.request.url else r.abort())
     page = ctx.new_page()
     errs = []
     page.on('pageerror', lambda e: errs.append(str(e)))

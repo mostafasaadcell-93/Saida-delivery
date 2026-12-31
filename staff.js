@@ -1,5 +1,5 @@
 /* Driver board + owner dashboard. Loaded only for staff accounts. */
-import { langSwitch, bindLang, normPhone, sb, S, $, $$, esc, money, fmtLbp, ago, clock, dateTime, initials, telLink, waLink, mapsLink, toast, errMsg, sheet, confirmSheet, ding, notify, pinMap, myLocation, badge, icon, go, loadSettings, loadRestaurants, installHelp, imgSrc } from './app.js';
+import { langSwitch, bindLang, normPhone, sb, S, $, $$, esc, money, fmtLbp, ago, clock, dateTime, initials, telLink, waLink, mapsLink, toast, errMsg, sheet, confirmSheet, ding, notify, pinMap, myLocation, badge, icon, go, loadSettings, loadRestaurants, installHelp, imgSrc, imgTag } from './app.js';
 
 const C = window.APP_CONFIG;
 const T = { orders: [], channel: null, booted: false, sound: localStorage.getItem('sd_sound') !== '0', menusOpen: {} };
@@ -42,18 +42,28 @@ export async function render(h) {
 
 /* ============ shared job card ============ */
 const isMobileLb = p => /^(3\d{6}|(70|71|76|78|79|81)\d{6})$/.test(normPhone(p));
+/* a place can have several numbers in its phone field ("07 730 050 / 03 816 601") */
+const phonesOf = r => String(r?.phone || '').split(/[\/,;|]| – | - /).map(x => x.trim()).filter(x => /\d{3}/.test(x));
+const mobileOf = r => phonesOf(r).find(isMobileLb);
+const callHref = p => normPhone(p).length <= 5 ? telLink(p) : telLink('+961' + normPhone(p));
+const WA_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+/* clickable numbers: mobiles open WhatsApp, landlines (no WhatsApp) start a call */
+const phoneChips = (r, text) => phonesOf(r).map(p => isMobileLb(p)
+  ? `<a class="tel wa" data-nt target="_blank" rel="noopener" href="${waLink(normPhone(p), text)}">${WA_ICON}<bdi dir="ltr">${esc(p)}</bdi></a>`
+  : `<a class="tel" data-nt href="${callHref(p)}">📞 <bdi dir="ltr">${esc(p)}</bdi></a>`).join('');
+const restOf = o => (o.restaurant_id && S.restaurants.find(x => x.id === o.restaurant_id)) || S.restaurants.find(x => x.name === o.restaurant_name);
+const thumb = r => r.cover_img?.startsWith('logo:') ? `<div class="ava logo" style="background:#${(r.cover_img.split('|')[0].match(/#([0-9a-f]{3,8})$/i) || [])[1] || 'fff'}">${imgTag(r.cover_img, 100)}</div>` : `<div class="ava" style="background:${esc(r.color)}22">${esc(r.emoji)}</div>`;
 function orderText(o) {
   const lines = o.kind === 'custom' ? o.custom_text : o.items.map(i => `${i.qty}× ${i.name}${i.variant ? ` (${i.variant})` : ''}${i.note ? ` – ${i.note}` : ''}`).join('\n');
   return `Hi ${o.restaurant_name}, pickup order for ${S.settings.app_name || 'Saida Express'} (#${o.code}):\n${lines}${o.kind === 'menu' ? `\nTotal on our app: ${money(o.original_subtotal ?? o.subtotal)}` : ''}\nDriver: ${o.driver_name || S.profile.full_name}. Coming to pick it up now 🛵`;
 }
 function restContact(o) {
-  const r = o.restaurant_id && S.restaurants.find(x => x.id === o.restaurant_id);
-  const ph = r?.phone || '';
+  const r = restOf(o), ps = phonesOf(r), wa = mobileOf(r);
   const btns = [];
-  if (ph) btns.push(`<a class="btn line sm" href="${telLink(ph.startsWith('+') || ph.startsWith('961') ? ph : '+961' + normPhone(ph))}">📞 Call the restaurant</a>`);
-  if (ph && isMobileLb(ph)) btns.push(`<a class="btn line sm" target="_blank" rel="noopener" href="${waLink(normPhone(ph), orderText(o))}">💬 Send order</a>`);
+  if (ps.length) btns.push(`<a class="btn line sm" href="${callHref(ps[0])}">📞 Call the restaurant</a>`);
+  if (wa) btns.push(`<a class="btn line sm" target="_blank" rel="noopener" href="${waLink(normPhone(wa), orderText(o))}">💬 Send order</a>`);
   btns.push(`<button class="btn line sm" data-copy="${o.id}">📋 Copy order</button>`);
-  return `<div class="small muted" style="margin-top:10px">🏪 Restaurant${ph ? ` · ${esc(ph)}` : ' · no phone saved'}</div><div class="acts" style="margin-top:6px">${btns.join('')}</div>`;
+  return `<div class="acts" style="margin-top:10px">${btns.join('')}</div>`;
 }
 function jobCard(o) {
   const mine = o.driver_id === me(), own = isOwner();
@@ -70,7 +80,7 @@ function jobCard(o) {
   if ((o.status === 'taken' && (mine || own)) || (own && o.status === 'new')) extra.push(`<button class="btn line sm" data-fake="${o.id}" style="color:var(--bad)">🚩 Fake / no answer</button>`);
   const showClient = o.status !== 'new' || own;
   return `<div class="job ${o.status} ${T.fresh === o.id ? 'pulse' : ''}">
-    <div class="row between"><div><b style="font-size:16px">${esc(o.restaurant_name)}</b><div class="small muted">#${esc(o.code)} · ${ago(o.created_at)}${o.zone ? ` · Zone ${o.zone}` : ''}${o.distance_km ? ` · ${(+o.distance_km).toFixed(1)} km` : ''}</div></div>${badge(o.status)}</div>
+    <div class="row between"><div><b style="font-size:16px">${esc(o.restaurant_name)}</b><div class="small muted">#${esc(o.code)} · ${ago(o.created_at)}${o.zone ? ` · Zone ${o.zone}` : ''}${o.distance_km ? ` · ${(+o.distance_km).toFixed(1)} km` : ''}</div>${phonesOf(restOf(o)).length ? `<div class="tels">${phoneChips(restOf(o))}</div>` : ''}</div>${badge(o.status)}</div>
     ${o.needs_call && (o.status === 'new' || o.status === 'taken') ? `<div class="small" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFF4E5;color:#8A4B00;font-weight:700">🆕 New client · call to confirm before you buy anything</div>` : ''}
     ${o.scheduled_for && o.status === 'new' ? `<div class="small" style="margin-top:6px;color:var(--brand-ink);font-weight:700">🕒 Scheduled for ${dateTime(o.scheduled_for)}</div>` : ''}
     <div class="items">${o.kind === 'custom' ? `<b>🛍️ Buy:</b><div style="white-space:pre-wrap" data-nt>${esc(o.custom_text)}</div>` : o.items.map(i => `<div class="row between"><span>${i.qty}× ${esc(i.name)}${i.variant ? ` <span class="muted">(${esc(i.variant)})</span>` : ''}${i.note ? `<div class="tiny muted">“${esc(i.note)}”</div>` : ''}</span><span>${money(i.line)}</span></div>`).join('')}</div>
@@ -129,12 +139,21 @@ function bindJobs(root, after) {
 function dnav(active) {
   const n = T.orders.filter(o => o.status === 'new').length, m = T.orders.filter(o => o.status === 'taken' && o.driver_id === me()).length;
   const b = (k, ic, label, pill) => `<button class="${active === k ? 'on' : ''}" onclick="location.hash='#/d/${k}'">${ic}${label}${pill ? `<span class="pill">${pill}</span>` : ''}</button>`;
-  return `<nav class="nav">${b('new', icon.bag, 'New', n)}${b('mine', icon.bike, 'My orders', m)}${b('done', icon.chart, 'Earnings')}${b('me', icon.user, 'Me')}</nav>`;
+  return `<nav class="nav">${b('new', icon.bag, 'New', n)}${b('mine', icon.bike, 'My orders', m)}${b('places', icon.menu, 'Places')}${b('done', icon.chart, 'Earnings')}${b('me', icon.user, 'Me')}</nav>`;
+}
+let placeQ = '';
+function driverPlaces() {
+  app().innerHTML = `<div class="top"><h1 class="h1">Restaurant numbers</h1><div class="small muted">Tap a green number to open WhatsApp</div></div><div class="page">
+    <input class="input" id="pq" placeholder="Search a restaurant" value="${esc(placeQ)}" style="margin-bottom:12px"><div class="lst" id="pl"></div></div>${dnav('places')}`;
+  const paint = () => { const q = placeQ.trim().toLowerCase(); const l = S.restaurants.filter(r => r.is_active && (!q || r.name.toLowerCase().includes(q))).sort((a, b) => !phonesOf(a).length - !phonesOf(b).length || a.name.localeCompare(b.name));
+    $('#pl').innerHTML = l.map(r => `<div>${thumb(r)}<div class="grow"><b data-nt>${esc(r.name)}</b>${r.area ? `<div class="small muted" data-nt>${esc(r.area)}</div>` : ''}<div class="tels">${phoneChips(r) || '<span class="small muted">No number yet</span>'}</div></div><a class="tel" target="_blank" rel="noopener" aria-label="Map" href="${mapsLink(r.pin_approx ? null : r.lat, r.lng, r.name + ' ' + (r.area || ''))}">📍</a></div>`).join('') || '<div class="muted small">Nothing found</div>'; };
+  paint(); $('#pq').oninput = e => { placeQ = e.target.value; paint(); };
 }
 function driver(h) {
   const tab = (h.match(/^#\/d\/(\w+)/) || [])[1] || 'new';
   if (tab === 'me') return driverMe();
   if (tab === 'done') return driverDone();
+  if (tab === 'places') return driverPlaces();
   const list = tab === 'new' ? T.orders.filter(o => o.status === 'new').sort((a, b) => new Date(a.created_at) - new Date(b.created_at)) : T.orders.filter(o => o.status === 'taken' && o.driver_id === me());
   app().innerHTML = `<div class="top"><div class="row between"><div><div class="hello">Hi <span data-nt>${esc(S.profile.full_name.split(' ')[0])}</span> 👋</div><h1 class="h1">${tab === 'new' ? 'New orders' : 'My orders'}</h1></div><button class="chip ${T.sound ? 'on' : ''}" id="snd">${T.sound ? '🔔 Sound on' : '🔕 Sound off'}</button></div></div>
     <div class="page" id="jobs">${list.length ? list.map(jobCard).join('') : `<div class="empty"><div class="e">${tab === 'new' ? '😴' : '🛵'}</div><b>${tab === 'new' ? 'No new orders right now' : 'You have no active orders'}</b><p>${tab === 'new' ? 'Keep the app open. New orders ring and appear here instantly.' : 'Take an order from the New tab.'}</p></div>`}</div>${dnav(tab)}`;
@@ -406,11 +425,11 @@ async function ownerMenus() {
   app().innerHTML = `${header('Restaurants & menus', S.restaurants.length + ' places')}<div class="page">
     ${S.restaurants.length < 110 ? `<div class="card" style="margin-bottom:12px;background:var(--brand-soft);box-shadow:none"><b>Load the Saida starter places</b><p class="small" style="margin:6px 0 10px">119 Saida food &amp; drink places: 30 with full menus and prices (2,366 items: Burgero, Cup &amp; Crust, Captain Seafood, Norai, Papa Joe, Su Sushi, Farid Shawarma, Gharamti &amp; Kiblawi…) plus 89 more for "order anything". Places already added are skipped.</p><button class="btn brand block" id="imp">Import now</button></div>` : ''}
     <button class="btn brand block" id="addR">+ Add a restaurant</button>
-    <div class="chips" style="margin:12px 0 0;padding:0"><button class="chip" data-mf="pin">📍 Check pins (${S.restaurants.filter(needsPin).length})</button><button class="chip" data-mf="price">💲 Check prices (${S.restaurants.filter(needsPrice).length})</button></div>
+    <div class="chips" style="margin:12px 0 0;padding:0"><button class="chip" data-mf="pin">📍 Check pins (${S.restaurants.filter(needsPin).length})</button><button class="chip" data-mf="phone">📞 No number (${S.restaurants.filter(r => !phonesOf(r).length).length})</button><button class="chip" data-mf="logo">🏷️ No logo (${S.restaurants.filter(r => !r.cover_img?.startsWith('logo:')).length})</button><button class="chip" data-mf="price">💲 Check prices (${S.restaurants.filter(needsPrice).length})</button></div>
     <input class="input" id="rq" placeholder="Search" style="margin:12px 0">
     <div class="lst" id="rl"></div></div>${onav('menus')}`;
   let mf = '';
-  const paint = q => $('#rl').innerHTML = S.restaurants.filter(r => (!q || r.name.toLowerCase().includes(q)) && (mf !== 'pin' || needsPin(r)) && (mf !== 'price' || needsPrice(r))).map(r => `<a href="#/x/menus/${r.id}"><div class="ava" style="background:${esc(r.color)}22">${esc(r.emoji)}</div><div class="grow"><b>${esc(r.name)}</b><div class="small muted">${n[r.id] || 0} items · ${r.tags.join(', ')}${r.lat == null ? ' · <span style="color:var(--bad)">no pin</span>' : r.pin_approx ? ' · <span style="color:#B86E00">📍 approx pin</span>' : ''}${needsPrice(r) ? ' · <span style="color:#B86E00">💲 prices not checked</span>' : ''}${!r.is_active ? ' · hidden' : ''}${!r.is_open ? ' · closed' : ''}</div></div>›</a>`).join('') || '<div class="muted small">Nothing here 🎉</div>';
+  const paint = q => $('#rl').innerHTML = S.restaurants.filter(r => (!q || r.name.toLowerCase().includes(q)) && (mf !== 'phone' || !phonesOf(r).length) && (mf !== 'logo' || !r.cover_img?.startsWith('logo:')) && (mf !== 'pin' || needsPin(r)) && (mf !== 'price' || needsPrice(r))).map(r => `<div><a class="row grow" href="#/x/menus/${r.id}">${thumb(r)}<div class="grow"><b>${esc(r.name)}</b><div class="small muted">${n[r.id] || 0} items · ${r.tags.join(', ')}${r.lat == null ? ' · <span style="color:var(--bad)">no pin</span>' : r.pin_approx ? ' · <span style="color:#B86E00">📍 approx pin</span>' : ''}${needsPrice(r) ? ' · <span style="color:#B86E00">💲 prices not checked</span>' : ''}${!r.is_active ? ' · hidden' : ''}${!r.is_open ? ' · closed' : ''}</div></div></a><div class="tels col">${phoneChips(r) || `<a class="tel none" href="#/x/menus/${r.id}">+ number</a>`}</div></div>`).join('') || '<div class="muted small">Nothing here 🎉</div>';
   paint(''); $('#rq').oninput = e => paint(e.target.value.toLowerCase());
   $$('[data-mf]').forEach(c => c.onclick = () => { const on = c.classList.contains('on'); $$('[data-mf]').forEach(x => x.classList.remove('on')); if (!on) c.classList.add('on'); mf = on ? '' : c.dataset.mf; paint($('#rq').value.toLowerCase()); });
   $('#imp') && ($('#imp').onclick = async e => { e.target.disabled = true; e.target.textContent = 'Importing…'; try { const n = await importStarter(m => e.target.textContent = m); toast(`Imported ${n} places ✅`); ownerMenus(); } catch (err) { toast(errMsg(err), true); e.target.disabled = false; e.target.textContent = 'Try again'; } });
@@ -428,10 +447,11 @@ async function menuEditor(id) {
       <div class="field"><label>Name</label><input class="input" id="rn" value="${esc(r.name)}"></div>
       <div class="field"><label>Cuisine line</label><input class="input" id="rc" value="${esc(r.cuisine)}"></div>
       <div class="field"><label>Shows under</label><div class="chips" style="margin:0;padding:0">${TAGS.map(t => `<button class="chip ${r.tags.includes(t) ? 'on' : ''}" data-tag="${t}">${t}</button>`).join('')}</div></div>
-      <div class="grid2"><div class="field"><label>Area</label><input class="input" id="ra" value="${esc(r.area)}"></div><div class="field"><label>Phone</label><input class="input" id="rp" value="${esc(r.phone)}"></div></div>
+      <div class="grid2"><div class="field"><label>Area</label><input class="input" id="ra" value="${esc(r.area)}"></div><div class="field"><label>Phone</label><input class="input" id="rp" value="${esc(r.phone)}" placeholder="70 123 456 / 07 123 456"></div></div>
       <div class="field"><label>Hours</label><input class="input" id="rh" value="${esc(r.hours)}" placeholder="12 PM – 12 AM"></div>
       <div class="grid2"><div class="field"><label>Emoji</label><input class="input" id="re" value="${esc(r.emoji)}"></div><div class="field"><label>Colour</label><input class="input" type="color" id="rk" value="${esc(r.color)}" style="height:48px;padding:4px"></div></div>
-      ${photoField('ri', r.cover_img, 'Cover photo')}
+      ${photoField('ri', (r.cover_img || '').replace(/^logo:/, ''), 'Logo or cover photo')}
+      <div class="row between"><div><b>This is the logo</b><div class="small muted">Shows it whole on the restaurant's background, not cropped</div></div><button class="toggle ${r.cover_img?.startsWith('logo:') ? 'on' : ''}" id="rlg"></button></div>
       <div class="field"><label>Pickup location ${r.lat == null ? '<span style="color:var(--bad)">(not set: delivery fee uses the default zone)</span>' : r.pin_approx ? '<span style="color:#B86E00">(approximate, placed from the area name. Drag it to the exact spot and save)</span>' : ''}</label><div class="map" id="rmap"></div><div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn line sm" id="here">📡 I'm at the restaurant, use my location</button>${r.pin_approx ? '<button class="btn line sm" id="pinok">✅ Pin is right</button>' : ''}</div></div>
       <button class="btn brand block" id="rs">Save details</button></div>
     ${r.no_menu ? '' : `<div class="card stack" style="gap:8px"><div class="row between"><b>Prices</b>${r.prices_checked_at ? `<span class="small" style="color:var(--ok)">✅ checked ${new Date(r.prices_checked_at).toLocaleDateString('en-GB')}</span>` : '<span class="small" style="color:#B86E00">💲 not checked yet</span>'}</div>
@@ -466,7 +486,8 @@ async function menuEditor(id) {
   $$('[data-t]').forEach(b => b.onclick = async () => { const on = !b.classList.contains('on'); const { error } = await sb.from('restaurants').update({ [b.dataset.t]: on }).eq('id', id); if (error) return toast(errMsg(error), true); b.classList.toggle('on', on); });
   $$('[data-tag]').forEach(b => b.onclick = () => b.classList.toggle('on'));
   bindPhotos(app(), 'covers');
-  $('#rs').onclick = async () => { const p = pm.get(); const up = { name: $('#rn').value.trim(), cuisine: $('#rc').value.trim(), area: $('#ra').value.trim(), phone: $('#rp').value.trim(), hours: $('#rh').value.trim(), emoji: $('#re').value.trim() || '🍽️', color: $('#rk').value, cover_img: $('#ri').value.trim() || null, tags: $$('[data-tag].on').map(b => b.dataset.tag), lat: p.lat, lng: p.lng, pin_approx: !!r.pin_approx && Math.abs(p.lat - r.lat) < 2e-5 && Math.abs(p.lng - r.lng) < 2e-5 };
+  $('#rlg').onclick = e => e.currentTarget.classList.toggle('on');
+  $('#rs').onclick = async () => { const p = pm.get(); const up = { name: $('#rn').value.trim(), cuisine: $('#rc').value.trim(), area: $('#ra').value.trim(), phone: $('#rp').value.trim(), hours: $('#rh').value.trim(), emoji: $('#re').value.trim() || '🍽️', color: $('#rk').value, cover_img: $('#ri').value.trim() ? ($('#rlg').classList.contains('on') ? 'logo:' : '') + $('#ri').value.trim() : null, tags: $$('[data-tag].on').map(b => b.dataset.tag), lat: p.lat, lng: p.lng, pin_approx: !!r.pin_approx && Math.abs(p.lat - r.lat) < 2e-5 && Math.abs(p.lng - r.lng) < 2e-5 };
     const { error } = await sb.from('restaurants').update(up).eq('id', id); if (error) return toast(errMsg(error), true); toast('Saved ✅'); };
   const reload = () => menuEditor(id);
   const markHasMenu = () => r.no_menu && sb.from('restaurants').update({ no_menu: false }).eq('id', id);

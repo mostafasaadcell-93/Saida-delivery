@@ -5,6 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { classify } = require('./classify.js');
 const P = require('./photos.json');
+const LOGOS = require('./logos.json'), PHONES = require('./phones.json'); // real logos and numbers per place
 const SEED = path.join(__dirname, '../data/seed.json');
 const d = JSON.parse(fs.readFileSync(SEED, 'utf8'));
 const h = s => { let x = 2166136261; for (const c of String(s).toLowerCase()) x = Math.imul(x ^ c.codePointAt(0), 16777619); return x >>> 0; };
@@ -41,6 +42,7 @@ for (const r of d) {
   let firstReal = null;
   for (const s of r.sections || []) for (const it of s.items) {
     items++;
+    if (it.img === 'img/burgero/100.webp') it.img = null; // a customer portrait on Burgero's menu, not the dish
     const own = (it.img && /^img\//.test(it.img) && it.img) || (REAL_ITEM[r.slug] && REAL_ITEM[r.slug](it, s)) || null;
     if (own) { it.img = own; real++; withImg++; firstReal ||= own; stats.real = (stats.real || 0) + 1; continue; }
     let t = classify(it, s, r); if (t in ALIAS) t = ALIAS[t];
@@ -51,6 +53,8 @@ for (const r of d) {
   const rc = REAL_COVER[r.slug] || firstReal;
   if (rc) realCovers++;
   r.cover_img = rc || pick(coverType(r), r.slug + ':cover');
+  if (LOGOS[r.slug]) r.cover_img = `logo:${LOGOS[r.slug]}|${r.cover_img.split('|')[0]}`;
+  if (PHONES[r.slug]) r.phone = PHONES[r.slug];
 }
 console.log(`real photos: ${real} dishes, ${realCovers} covers`);
 fs.writeFileSync(SEED, JSON.stringify(d));
